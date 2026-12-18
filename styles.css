@@ -79,3 +79,13 @@
 .distribution-bar span:nth-child(2){background:#82a9a0}
 .distribution-bar span:nth-child(3){background:#c5ccd8}
 .chart-legend{font-size:11px!important;color:var(--muted)!important;margin-top:4px!important}
+
+.compare-choice{display:flex!important;align-items:center;gap:10px;margin:0!important;flex:1}
+.compare-choice input{width:18px!important;min-height:18px!important}
+.compare-choice span{display:block}
+.compare-choice strong,.compare-choice small{display:block}
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.compare-grid section{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px}
+.compare-grid small{display:block;color:var(--muted);margin:8px 0}
+.compare-grid p{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:650px){.compare-grid{grid-template-columns:1fr}}
