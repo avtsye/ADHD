@@ -43,6 +43,16 @@ try:
         page.locator("#vaultProfileName").fill("תיק בדיקה")
         page.get_by_role("button", name="יצירת תיק").click()
         assert "מפגש תצפית" in page.locator("#vaultSessions").inner_text()
+        page.get_by_role("button", name="חזרה לדף הראשי").click()
+        page.locator("#restartReport").click()
+        page.get_by_role("button", name="שאלון להורים").click()
+        page.locator("#consentCheck").check()
+        page.get_by_role("button", name="המשך לשאלון").click()
+        page.locator('.answer[data-q="0"][data-v="1"]').click()
+        page.get_by_role("button", name="התיקים והמפגשים שלי").click()
+        assert page.get_by_role("button", name="המשך מטיוטה שמורה").is_visible()
+        page.get_by_role("button", name="המשך מטיוטה שמורה").click()
+        assert page.locator("#stageTitle").inner_text() == "שאלון תצפית להורה"
         stored = page.evaluate("localStorage.getItem('keshev-vault-v1')")
         assert "תיק בדיקה" not in stored and "מפגש תצפית" not in stored
         page.get_by_role("button", name="נעילה").click()
