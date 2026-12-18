@@ -46,7 +46,20 @@ jobs:
           -p:EnableCompressionInSingleFile=true
           -p:DebugType=None
           -p:DebugSymbols=false
-          --output publish
+          --output publish-self-contained
+
+      - name: Publish framework-dependent Windows application
+        run: >
+          dotnet publish desktop/KeshevDesktop.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained false
+          -p:PublishSingleFile=true
+          -p:IncludeAllContentForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+          --output publish-framework-dependent
 
       - name: Publish latest EXE release
         env:
@@ -63,13 +76,13 @@ jobs:
             gh release create windows-latest --title "מפת הקשב — Windows EXE" --notes "הגרסה העדכנית של יישום Windows. קובצי האתר מוטמעים בתוך קובץ ההפעלה."
             if ($LASTEXITCODE -ne 0) { throw "Could not create GitHub release." }
           }
-          gh release upload windows-latest publish/Keshev.exe --clobber
+          gh release upload windows-latest publish-self-contained/Keshev.exe publish-framework-dependent/Keshev.exe --clobber
           if ($LASTEXITCODE -ne 0) { throw "Could not upload Keshev.exe to the release." }
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Keshev-Windows-x64
-          path: publish/Keshev.exe
+          name: Keshev-Windows-x64-Both-Versions
+          path: |\n            publish-self-contained/Keshev.exe\n            publish-framework-dependent/Keshev.exe
           if-no-files-found: error
           retention-days: 30
