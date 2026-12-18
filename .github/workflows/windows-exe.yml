@@ -8,6 +8,7 @@ on:
       - "styles.css"
       - "app.js"
       - "adult.js"
+      - "vault.js"
       - "manifest.webmanifest"
       - "sw.js"
       - "icon.svg"
