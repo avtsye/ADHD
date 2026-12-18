@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id);
 const screens=["welcome","consent","assessment","report","childTest","adultAssessment"];
 const state={stage:0,answers:{},notes:{home:"",school:"",duration:"",impact:"",support:""},reportText:"",childSummary:null,parentReportReady:false};
+let pendingParentResume=null;
 const scale=["כמעט אף פעם","לעיתים רחוקות","לפעמים","לעיתים קרובות"];
 const questions=[
 ["הילד/ה מצליח/ה להישאר עם משימה עד סופה.","מיקוד",true],
@@ -25,14 +26,14 @@ const questions=[
 let toastTimer;
 function show(name){screens.concat(["vaultScreen"]).forEach(s=>{const el=$(s);if(el)el.classList.toggle("hidden",s!==name);});window.scrollTo({top:0,behavior:"smooth"});}
 function persistDraft(){window.dispatchEvent(new CustomEvent("keshev:draft",{detail:{kind:"parent",draft:{stage:state.stage,answers:state.answers,notes:state.notes,age:$("childAge").value,contexts:Array.from(document.querySelectorAll("input[name=context]:checked")).map(x=>x.value)}}}));}
-window.KeshevApp={getDraft:()=>({stage:state.stage,answers:state.answers,notes:state.notes,age:$("childAge").value,contexts:Array.from(document.querySelectorAll("input[name=context]:checked")).map(x=>x.value)}),restoreDraft:d=>{if(!d||!d.answers||!d.notes)return false;state.stage=Math.max(0,Math.min(2,Number(d.stage)||0));state.answers=d.answers;state.notes=d.notes;$("childAge").value=d.age||"";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=(d.contexts||[]).includes(x.value));$("consentCheck").checked=true;$("consentContinue").disabled=false;renderStage();show("assessment");return true;}};
+window.KeshevApp={getDraft:()=>({stage:state.stage,answers:state.answers,notes:state.notes,age:$("childAge").value,contexts:Array.from(document.querySelectorAll("input[name=context]:checked")).map(x=>x.value)}),restoreDraft:d=>{if(!d||!d.answers||!d.notes)return false;pendingParentResume=d;$("consentCheck").checked=false;$("consentContinue").disabled=true;show("consent");return true;}};
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600);}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("beginBtn").addEventListener("click",()=>show("consent"));
 $("childBeginBtn").addEventListener("click",()=>{childReset();show("childTest");});
 $("childBack").addEventListener("click",()=>show("welcome"));
 $("consentCheck").addEventListener("change",e=>$("consentContinue").disabled=!e.target.checked);
-$("consentContinue").addEventListener("click",()=>{state.stage=0;renderStage();show("assessment");});
+$("consentContinue").addEventListener("click",()=>{if(pendingParentResume){const d=pendingParentResume;pendingParentResume=null;state.stage=Math.max(0,Math.min(2,Number(d.stage)||0));state.answers=d.answers||{};state.notes=d.notes||state.notes;$("childAge").value=d.age||"";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=(d.contexts||[]).includes(x.value));}else{state.stage=0;}renderStage();show("assessment");});
 $("restartTop").addEventListener("click",reset);
 $("restartReport").addEventListener("click",reset);
 function renderStage(){
@@ -184,7 +185,7 @@ $("childPrint").addEventListener("click",()=>window.print());$("saveChildReport"
 }
 function pauseChild(){cancelTimers();childHeader("הפסקה","קחו את הזמן. אפשר להמשיך או לסיים את המפגש.");$("childContent").innerHTML='<div class="task-card"><p>המפגש מושהה.</p><button class="button button-primary" id="resumeChild">חזרה למשימה</button><button class="button button-quiet" id="stopChild">סיום</button></div>';$("resumeChild").addEventListener("click",()=>{if(child.phase===1||child.phase===2)showSignalTrial();else if(child.phase===3)showSwitchTrial();else showMemoryTrial();});$("stopChild").addEventListener("click",stopChild);}
 function stopChild(){cancelTimers();childHeader("המפגש הופסק","המפגש הופסק לבקשתכם. לא נרשם ציון ולא צריך להשלים אותו.");$("childContent").innerHTML='<div class="task-card"><p>אפשר לחזור לדף הראשי. נתונים חלקיים לא ייכללו בדוח.</p><button class="button button-primary" id="exitStopped">חזרה לדף הראשי</button></div>';$("exitStopped").addEventListener("click",()=>{childReset();show("welcome");});}
-function reset(){state.stage=0;state.answers={};state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";state.childSummary=null;state.parentReportReady=false;$("childAge").value="";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=false);$("consentCheck").checked=false;$("consentContinue").disabled=true;childReset();show("welcome");}
+function reset(){pendingParentResume=null;state.stage=0;state.answers={};state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";state.childSummary=null;state.parentReportReady=false;$("childAge").value="";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=false);$("consentCheck").checked=false;$("consentContinue").disabled=true;childReset();show("welcome");}
 let installPrompt=null;const installButton=$("installApp");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;installButton.classList.remove("hidden");});
 installButton.addEventListener("click",async()=>{if(!installPrompt){toast("אפשר להתקין דרך תפריט הדפדפן: הוספה למסך הבית.");return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.classList.add("hidden");});
