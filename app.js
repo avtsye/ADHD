@@ -23,8 +23,9 @@
     ["אני מרגיש/ה שהביצוע שלי משתנה מאוד לפי המקום או השעה.","הקשר"]
   ];
   const letters = "שכמנרתלספב";
-  const focusItems = Array.from({length:50},(_,i)=>({id:i,ch:letters[(i*7+3)%letters.length]}));
-  [5,12,19,26,33,40,47].forEach(i=>focusItems[i].target=true);
+  const targetPositions = new Set([5,12,19,26,33,40,47]);
+  const distractors = "כמנרתלספב";
+  const focusItems = Array.from({length:50},(_,i)=>({id:i,ch:targetPositions.has(i)?"ש":distractors[(i*7+3)%distractors.length],target:targetPositions.has(i)}));
   let focusSelected = new Set();
   let memoryVisible = true;
   let toastTimer;
