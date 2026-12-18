@@ -35,7 +35,7 @@ try:
         page.locator("#durationSelect").select_option(label="יותר מחצי שנה")
         page.locator("#impactSelect").select_option(label="מפריעה לעיתים")
         page.get_by_role("button", name="הצגת הסיכום").click()
-        assert page.get_by_role("heading", name="דוח תצפית על הילד/ה").is_visible()
+        assert page.get_by_role("heading", name="דוח תצפית על הילד/ה").is_visible()\n        assert page.locator("#reportContent .item-response-details").count() >= 1
         assert page.locator("#reportContent img").count() == 0
         page.get_by_role("button", name="שמירת המפגש בתיק").click()
         page.locator("#vaultPassword").fill("test-password-123")
@@ -92,7 +92,7 @@ try:
         page.locator("#adultNext").click()
         page.locator("#adultExamples").fill("דוגמה לתהליך בדיקה")
         page.get_by_role("button", name="הפקת סיכום").click()
-        assert page.get_by_role("heading", name="סיכום אישי — מבוגרים").is_visible()
+        assert page.get_by_role("heading", name="סיכום אישי — מבוגרים").is_visible()\n        assert page.locator("#adultContent .clinical-warning").is_visible()\n        assert page.locator("#adultContent .item-response-details").count() == 3
         page.get_by_role("button", name="שמירת המפגש בתיק").click()
         page.locator("#vaultPassword").fill("test-password-123")
         page.get_by_role("button", name="פתיחה").click()
