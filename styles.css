@@ -89,3 +89,16 @@
 .compare-grid small{display:block;color:var(--muted);margin:8px 0}
 .compare-grid p{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:650px){.compare-grid{grid-template-columns:1fr}}
+
+
+/* Prominent non-diagnostic notice and readable item-level response detail */
+.clinical-warning{margin:18px 0 24px;padding:15px 18px;border:2px solid #b42318;border-right-width:7px;border-radius:12px;background:#fff1f0;color:#7a1711;line-height:1.8;font-size:14px}
+.clinical-warning strong{font-weight:800}
+.report-warning{margin:12px 0 22px}
+.item-response-details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.item-response-details summary{cursor:pointer;font-weight:700;color:var(--ink);padding:7px 0}
+.item-response-details ol{padding-right:22px;margin:10px 0}
+.item-response-details li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.65}
+.item-response-details li span{display:block}
+.item-response-details li strong{display:inline-block;margin-top:4px;color:var(--muted);font-size:13px}
+@media print{.clinical-warning{border:2px solid #b42318!important;background:#fff1f0!important;color:#7a1711!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
