@@ -62,8 +62,6 @@ jobs:
             gh release create windows-latest --title "מפת הקשב — Windows EXE" --notes "הגרסה העדכנית של יישום Windows. קובצי האתר מוטמעים בתוך קובץ ההפעלה."
             if ($LASTEXITCODE -ne 0) { throw "Could not create GitHub release." }
           }
-          git tag -f windows-latest $env:GITHUB_SHA
-          git push --force origin refs/tags/windows-latest
           gh release upload windows-latest publish/Keshev.exe --clobber
           if ($LASTEXITCODE -ne 0) { throw "Could not upload Keshev.exe to the release." }
 
