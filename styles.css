@@ -37,3 +37,15 @@
 .structured-task button:focus-visible,.structured-intro button:focus-visible{outline:3px solid #334f85;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.structured-task *{transition:none!important;animation:none!important}}
 @media print{.structured-task,.structured-intro{box-shadow:none;border:1px solid #bbb}}
+
+
+/* Adult self-observation route */
+.adult-progress{max-width:760px;margin:0 auto 12px;color:var(--muted);font-size:13px}
+.adult-progress .progress-track{margin-top:8px}
+.adult-question{padding:18px 0}
+.adult-question h3{line-height:1.7}
+.adult-consent{max-width:720px;margin-inline:auto}
+.adult-consent .consent-check{margin:12px 0}
+.adult-question .answers{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.adult-question .answers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.adult-question .answers{grid-template-columns:repeat(2,minmax(0,1fr))}}
