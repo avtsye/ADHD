@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "מפת הקשב — כלי להתבוננות עצמית",
+  "short_name": "מפת הקשב",
+  "description": "כלי לאבחון עצמי? לא. כלי להתבוננות בדפוסי קשב והתארגנות.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
