@@ -120,7 +120,7 @@ const t=child.trial;if(t.index>=t.trials.length){finishSignal();return;}
 const item=t.trials[t.index];t.current=item;t.responded=false;t.shownAt=performance.now();
 taskStimulus(item.symbol,t.n===1?"לחצו רק כאשר מופיע עיגול מלא.": "לחצו רק כאשר מופיע ריבוע.");
 const btn=$("respondBtn");btn.disabled=false;
-trialTimer=setTimeout(()=>{if(!t.responded){if(!t.practice)t.trials[t.index].outcome=item.target?"omission":"correct_reject";nextSignal();}},child.age==="4–6"?1400:child.age==="7–9"?1150:900);
+trialTimer=setTimeout(()=>{if(!t.responded){t.responded=true;const responseButton=$("respondBtn");if(responseButton)responseButton.disabled=true;if(!t.practice)t.trials[t.index].outcome=item.target?"omission":"correct_reject";nextSignal();}},child.age==="4–6"?1400:child.age==="7–9"?1150:900);
 }
 function recordResponse(){
 const t=child.trial;if(!t||t.responded)return;t.responded=true;clearTimeout(trialTimer);
