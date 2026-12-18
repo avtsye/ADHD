@@ -72,6 +72,7 @@ try:
             page.locator(f'.adult-question .answer[data-q="{i}"][data-v="2"]').click()
             if i in (5, 11):
                 page.locator("#adultNext").click()
+        page.locator("#adultNext").click()
         page.locator("#adultExamples").fill("דוגמה לתהליך בדיקה")
         page.get_by_role("button", name="הפקת סיכום").click()
         assert page.get_by_role("heading", name="סיכום אישי — מבוגרים").is_visible()
