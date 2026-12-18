@@ -81,7 +81,7 @@ let taskTimer=null,trialTimer=null;
 const cancelTimers=()=>{clearTimeout(taskTimer);clearTimeout(trialTimer);taskTimer=trialTimer=null;};
 function childReset(){
 cancelTimers();Object.assign(child,{age:"",phase:0,index:0,trial:null,results:{attention:[],inhibition:[],switching:[],memory:[]},observation:{repeat:0,breaks:0,prompts:0,interruptions:0},started:0,taskStarted:0,sequence:[],memoryRound:0});
-$("childAgeSelect").value="";$("adultPermission").checked=false;$("childWilling").checked=false;$("childStart").disabled=true;renderChildWelcome();
+if($("childAgeSelect"))$("childAgeSelect").value="";if($("adultPermission"))$("adultPermission").checked=false;if($("childWilling"))$("childWilling").checked=false;if($("childStart"))$("childStart").disabled=true;renderChildWelcome();
 }
 function childHeader(title,description){$("childTitle").textContent=title;$("childIntro").textContent=description;}
 function renderChildWelcome(){
