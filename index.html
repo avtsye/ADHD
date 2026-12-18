@@ -34,7 +34,8 @@
         <h1>להבין טוב יותר<br><span>את דפוסי הקשב של הילד/ה.</span></h1>
         <p class="lead">כלי להורים ולמבוגרים מלווים לתיעוד דפוסי קשב, התארגנות והתמדה בבית ובמסגרות נוספות — כהכנה לשיחה מקצועית.</p>
         <div class="welcome-actions">
-          <button class="button button-primary" id="beginBtn" type="button">מתחילים <span aria-hidden="true">←</span></button>
+          <button class="button button-primary" id="beginBtn" type="button">שאלון להורים <span aria-hidden="true">←</span></button>
+          <button class="button button-secondary" id="childBeginBtn" type="button">פעילויות לילד/ה</button>
           <span class="time-estimate">כ־10–15 דקות</span>
           <a class="button button-secondary download-cta" href="https://github.com/avtsye/ADHD/archive/refs/heads/main.zip">הורדת קובצי המערכת</a>
         </div>
@@ -78,6 +79,30 @@
       </div>
     </section>
 
+    <section id="childTest" class="screen hidden">
+      <div class="child-test-shell">
+        <div class="child-test-heading">
+          <span class="eyebrow">פעילויות לילדים</span>
+          <h1 id="childTitle">מתחילים רק אם מתאים לך</h1>
+          <p id="childIntro">אלה פעילויות קצרות של התבוננות, זכירה ובחירת צורות. אין ציון, אין תחרות, ואפשר לעצור בכל רגע.</p>
+        </div>
+        <div id="childContent" class="child-content">
+          <div class="task-card">
+            <h2>לפני שמתחילים</h2>
+            <p>הורה או מבוגר אחראי צריך לאשר את השימוש. חשוב גם שהילד/ה ירצה/תרצה להשתתף. אפשר לדלג על כל פעילות או לעצור בלי להסביר.</p>
+            <label for="childAgeSelect">טווח גיל</label>
+            <select id="childAgeSelect" class="observation-select">
+              <option value="">בחירת טווח גיל</option><option value="4–6">4–6</option><option value="7–9">7–9</option><option value="10–12">10–12</option><option value="13–17">13–17</option>
+            </select>
+            <label class="consent-check"><input id="adultPermission" type="checkbox"><span>מבוגר אחראי אישר את הפעילות.</span></label>
+            <label class="consent-check"><input id="childWilling" type="checkbox"><span>אני רוצה לנסות את הפעילויות.</span></label>
+            <p class="task-instructions">הפעילויות אינן מבחן רפואי, אינן מאבחנות ADHD ואינן מחליפות הערכה מקצועית. הן נוצרו לצורכי התנסות בלבד ואינן מתוקפות קלינית.</p>
+            <div class="button-row"><button class="button button-primary" id="childStart" type="button" disabled>מתחילים</button><button class="button button-quiet" id="childBack" type="button">חזרה</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="assessment" class="screen hidden">
       <div class="assessment-layout">
         <aside class="progress-side">
@@ -117,7 +142,7 @@
     </section>
   </main>
 
-  <footer class="footer"><span>מפת הקשב</span><span>שאלון תצפית להורים · לא כלי אבחוני</span></footer>
+  <footer class="footer"><span>מפת הקשב</span><span>כלי תיעוד ופעילויות התנסות · לא כלי אבחוני</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
