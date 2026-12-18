@@ -70,5 +70,5 @@ $("adultCopy").addEventListener("click",async()=>{try{await navigator.clipboard.
 $("adultReset").addEventListener("click",()=>{state.stage=0;state.answers={};state.notes={duration:"",childhood:"",impact:"",contexts:[],examples:"",strengths:""};begin();});
 show("adultAssessment");
 }
-$("adultBeginBtn").addEventListener("click",()=>{state.stage=0;begin();});
+$("adultBeginBtn").addEventListener("click",()=>{state.stage=0;show("adultAssessment");begin();});
 })();
