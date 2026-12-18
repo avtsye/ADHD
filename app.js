@@ -2,7 +2,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const screens = ["welcome","consent","assessment","report","childTest"];
-  const state = {stage:0,answers:{},notes:{home:"",school:"",duration:"",impact:"",support:""},reportText:""};
+  const state = {stage:0,answers:{},notes:{home:"",school:"",duration:"",impact:"",support:""},reportText:"",childSummary:null,parentReportReady:false};
   const scale = ["כמעט אף פעם","לעיתים רחוקות","לפעמים","לעיתים קרובות"];
   const questions = [
     ["הילד/ה מצליח/ה להישאר עם משימה עד סופה.","מיקוד",true],
@@ -81,8 +81,11 @@
     const age=$("childAge").value||"לא צוין",contexts=Array.from(document.querySelectorAll("input[name=context]:checked")).map(x=>x.value),contextText=contexts.length?contexts.join(", "):"לא צוינו";
     const note=(label,value)=>value?'<p><strong>'+label+':</strong><br>'+escapeHtml(value).replace(/\n/g,"<br>")+'</p>':"";
     const detail='<article class="report-card wide"><span class="report-pill">הקשר התצפית</span><h3>פרטי רקע כלליים</h3><p>טווח גיל: '+escapeHtml(age)+'. מסגרות: '+escapeHtml(contextText)+'.</p>'+note("דוגמה מהבית",state.notes.home)+note("דוגמה ממסגרת נוספת",state.notes.school)+note("מה עוזר לילד/ה",state.notes.support)+'<p><strong>משך:</strong> '+escapeHtml(state.notes.duration||"לא צוין")+' · <strong>השפעה:</strong> '+escapeHtml(state.notes.impact||"לא צוינה")+'</p></article>';
-    $("reportContent").innerHTML='<div class="report-grid">'+cards+detail+'<article class="report-card wide"><h3>המשך מומלץ</h3><p>אפשר להביא את הסיכום לשיחה עם איש מקצוע מוסמך. השאלון אינו קובע אם יש ADHD.</p></article></div>';
-    state.reportText="מפת הקשב — דוח תצפית הורי\nטווח גיל: "+age+"\nמסגרות: "+contextText+"\nמשך: "+(state.notes.duration||"לא צוין")+"\nהשפעה: "+(state.notes.impact||"לא צוינה")+"\n\n"+summaries.map(d=>d.name+": לעיתים קרובות "+d.often+"/"+d.total+", לפעמים "+d.sometimes+", לעיתים רחוקות/כמעט אף פעם "+d.rare).join("\n")+"\n\nדוגמה מהבית: "+(state.notes.home||"לא נמסרה")+"\nדוגמה ממסגרת: "+(state.notes.school||"לא נמסרה")+"\nמה עוזר: "+(state.notes.support||"לא נמסר")+"\n\nהבהרה: שאלון תצפית בלבד, לא כלי אבחוני.";
+    const childCard=state.childSummary?'<article class="report-card wide"><span class="report-pill">פעילויות הילד/ה</span><h3>תיעוד הפעילויות</h3><p>טווח גיל: '+escapeHtml(state.childSummary.age)+'. איתור סימנים: '+state.childSummary.hits+' מתוך '+state.childSummary.targets+' כוכבים; סימונים נוספים: '+state.childSummary.falseMarks+'; משך: '+state.childSummary.searchSeconds+' שניות.</p><p>זכירת רצף: '+state.childSummary.seqGood+' מתוך 4 סבבים; בחירת צורה לפי כלל: '+state.childSummary.ruleGood+' מתוך 8.</p><p>זהו תיאור של ביצוע בפעילויות מקוריות בלבד, ללא נורמות גיל או משמעות אבחונית.</p></article>':"";
+    $("reportContent").innerHTML='<div class="report-grid">'+cards+detail+childCard+'<article class="report-card wide"><h3>המשך מומלץ</h3><p>אפשר להביא את הסיכום לשיחה עם איש מקצוע מוסמך. השאלון אינו קובע אם יש ADHD.</p></article></div>';
+    state.parentReportReady=true;
+    state.reportText="מפת הקשב — דוח תצפית הורי\\nטווח גיל: "+age+"\\nמסגרות: "+contextText+"\\nמשך: "+(state.notes.duration||"לא צוין")+"\\nהשפעה: "+(state.notes.impact||"לא צוינה")+"\\n\\n"+summaries.map(d=>d.name+": לעיתים קרובות "+d.often+"/"+d.total+", לפעמים "+d.sometimes+", לעיתים רחוקות/כמעט אף פעם "+d.rare).join("\\n")+"\\n\\nדוגמה מהבית: "+(state.notes.home||"לא נמסרה")+"\\nדוגמה ממסגרת: "+(state.notes.school||"לא נמסרה")+"\\nמה עוזר: "+(state.notes.support||"לא נמסר")+"\\n\\nהבהרה: שאלון תצפית בלבד, לא כלי אבחוני.";
+    if(state.childSummary)state.reportText+="\\n\\nפעילויות הילד/ה — טווח גיל "+state.childSummary.age+"; איתור "+state.childSummary.hits+"/"+state.childSummary.targets+"; סימונים נוספים "+state.childSummary.falseMarks+"; משך "+state.childSummary.searchSeconds+" שניות; רצפים מדויקים "+state.childSummary.seqGood+"/4; בחירת כלל "+state.childSummary.ruleGood+"/8. תיאור בלבד, ללא משמעות אבחונית.";
   }
   $("printReport").addEventListener("click",()=>window.print());
   $("copyReport").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.reportText);toast("הסיכום הועתק.");}catch(e){toast("אפשר להשתמש בהדפסה ושמירה כ־PDF.");}});
@@ -174,14 +177,17 @@
     childHeader("סיימת את הפעילויות","תודה שהשתתפת. אין ציון ואין פירוש רפואי לתוצאות.");
     const hits=child.search.cells.filter(c=>c.symbol==="★"&&child.search.selected.has(c.id)).length;
     const falseMarks=child.search.cells.filter(c=>c.symbol!=="★"&&child.search.selected.has(c.id)).length;
-    $("childContent").innerHTML='<div class="task-card child-results"><h2>סיכום הפעילויות</h2><p>איתור סימנים: סומנו '+hits+' מתוך '+child.search.targets+' כוכבים; סומנו בטעות '+falseMarks+' סימנים אחרים. משך הפעילות: '+child.searchSeconds+' שניות.</p><p>זכירת רצף: '+child.seqGood+' מתוך '+child.seqAttempt+' סבבים הושלמו בסדר מדויק.</p><p>בחירת צורה לפי כלל: '+child.ruleGood+' מתוך 8 בחירות תאמו לכלל שהוצג.</p><p class="task-instructions">המספרים מתארים רק את הביצוע בפעילויות האלה. הם אינם ציון קשב, אינם מושווים לבני אותו גיל ואינם יכולים לאבחן או לשלול ADHD. התוצאה עשויה להיות מושפעת מהבנת ההוראות, היכרות עם מחשב או טלפון, עייפות, שפה, ראייה, מוטיבציה והסביבה.</p><div class="button-row"><button class="button button-primary" id="childPrint" type="button">הדפסת הסיכום</button><button class="button button-secondary" id="childAgain" type="button">התחלה מחדש</button><button class="button button-quiet" id="childExit" type="button">חזרה לדף הראשי</button></div></div>';
+    state.childSummary={age:child.age,hits,targets:child.search.targets,falseMarks,searchSeconds:child.searchSeconds,seqGood:child.seqGood,ruleGood:child.ruleGood};
+    if(state.parentReportReady)buildReport();
+    $("childContent").innerHTML='<div class="task-card child-results"><h2>סיכום הפעילויות</h2><p>איתור סימנים: סומנו '+hits+' מתוך '+child.search.targets+' כוכבים; סומנו בטעות '+falseMarks+' סימנים אחרים. משך הפעילות: '+child.searchSeconds+' שניות.</p><p>זכירת רצף: '+child.seqGood+' מתוך '+child.seqAttempt+' סבבים הושלמו בסדר מדויק.</p><p>בחירת צורה לפי כלל: '+child.ruleGood+' מתוך 8 בחירות תאמו לכלל שהוצג.</p><p class="task-instructions">המספרים מתארים רק את הביצוע בפעילויות האלה. הם אינם ציון קשב, אינם מושווים לבני אותו גיל ואינם יכולים לאבחן או לשלול ADHD. התוצאה עשויה להיות מושפעת מהבנת ההוראות, היכרות עם מחשב או טלפון, עייפות, שפה, ראייה, מוטיבציה והסביבה.</p><div class="button-row"><button class="button button-primary" id="childPrint" type="button">הדפסת הסיכום</button><button class="button button-secondary" id="childAgain" type="button">התחלה מחדש</button><button class="button button-quiet" id="childExit" type="button">חזרה לדף הראשי</button>'+(state.parentReportReady?'<button class="button button-secondary" id="childReturnReport" type="button">חזרה לסיכום ההורה</button>':"")+'</div></div>';
     $("childPrint").addEventListener("click",()=>window.print());
     $("childAgain").addEventListener("click",()=>{childReset();});
     $("childExit").addEventListener("click",()=>{childReset();show("welcome");});
+    if(state.parentReportReady)$("childReturnReport").addEventListener("click",()=>{show("report");});
   }
   $("childStart").addEventListener("click",startChild);
   function reset(){
-    state.stage=0;state.answers={};state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";
+    state.stage=0;state.answers={};state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";state.childSummary=null;state.parentReportReady=false;
     $("childAge").value="";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=false);
     $("consentCheck").checked=false;$("consentContinue").disabled=true;childReset();show("welcome");
   }
