@@ -89,6 +89,7 @@
   }
   $("printReport").addEventListener("click",()=>window.print());
   $("copyReport").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.reportText);toast("הסיכום הועתק.");}catch(e){toast("אפשר להשתמש בהדפסה ושמירה כ־PDF.");}});
+  $("startChildFromReport").addEventListener("click",()=>{childReset();show("childTest");});
 
   // Child activities: original, descriptive exercises only; no diagnostic scoring or norms.
   const child={age:"",phase:0,search:null,sequence:null,seqRound:0,seqGood:0,seqAttempt:0,ruleRound:0,ruleGood:0,searchStart:0,searchSeconds:0};
