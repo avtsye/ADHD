@@ -14,12 +14,14 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#app">דילוג לתוכן הראשי</a>
   <header class="topbar">
     <a class="brand" href="#" aria-label="מפת הקשב — דף הבית">
       <span class="brand-mark" aria-hidden="true">מ</span>
       <span><strong>מפת הקשב</strong><small>תצפית הורית, צעד אחר צעד</small></span>
     </a>
     <div class="top-actions">
+      <button class="button button-secondary" id="vaultOpen" type="button">התיקים והמפגשים שלי</button>
       <span class="privacy-note"><span class="privacy-dot"></span> המידע נשאר במכשיר שלך</span>
       
       <button class="button button-secondary install-button hidden" id="installApp" type="button">התקנת האפליקציה</button>
@@ -145,9 +147,12 @@
     </section>
   </main>
 
+  <section id="vaultScreen" class="screen hidden"><div class="vault-shell"><div class="vault-heading"><span class="eyebrow">ניהול מקומי</span><h1>התיקים והמפגשים שלי</h1><p>התיקים מוצפנים ונשמרים במכשיר זה בלבד. מומלץ להשתמש בכינוי ולא בשם מלא.</p></div><div id="vaultContent"></div><div class="button-row"><button class="button button-quiet" id="vaultBack" type="button">חזרה לדף הראשי</button></div></div></section>
+
   <footer class="footer"><span>מפת הקשב</span><span>כלי תיעוד ומשימות מובנות · לא כלי אבחוני</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
   <script src="adult.js"></script>
+  <script src="vault.js"></script>
 </body>
 </html>
