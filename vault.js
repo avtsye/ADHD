@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id), STORE="keshev-vault-v1", ROUNDS=310000;
-let key=null, db=null, saltBytes=null, activeScreen="welcome", pending=null;
+let key=null, db=null, saltBytes=null, activeScreen="welcome", pending=null, saveChain=Promise.resolve();
 const enc=new TextEncoder(), dec=new TextDecoder();
 const b64=x=>btoa(String.fromCharCode(...new Uint8Array(x)));
 const un64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
@@ -10,7 +10,7 @@ const exists=()=>!!localStorage.getItem(STORE);
 async function derive(password,salt){const base=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ROUNDS,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
 async function encrypt(){const iv=random(12),cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv},key,enc.encode(JSON.stringify(db)));localStorage.setItem(STORE,JSON.stringify({v:1,salt:b64(saltBytes),iv:b64(iv),cipher:b64(cipher)}));}
 async function decrypt(raw,password){const e=JSON.parse(raw);if(e.v!==1)throw Error("גרסת גיבוי לא נתמכת");const k=await derive(password,un64(e.salt));const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(e.iv)},k,un64(e.cipher));return {key:k,salt:un64(e.salt),db:JSON.parse(dec.decode(plain))};}
-async function persist(){if(key&&db)await encrypt();}
+async function persist(){if(key&&db){saveChain=saveChain.then(encrypt);await saveChain;}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(s){const el=$("toast");if(el){el.textContent=s;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600);}}
 function open(){activeScreen=Array.from(document.querySelectorAll(".screen")).find(x=>!x.classList.contains("hidden")&&x.id!=="vaultScreen")?.id||"welcome";document.querySelectorAll(".screen").forEach(x=>x.classList.add("hidden"));$("vaultScreen").classList.remove("hidden");render();}
