@@ -17,7 +17,7 @@
     <EmbeddedResource Include="..\styles.css" LogicalName="KeshevDesktop.Web.styles.css" />
     <EmbeddedResource Include="..\app.js" LogicalName="KeshevDesktop.Web.app.js" />
     <EmbeddedResource Include="..\adult.js" LogicalName="KeshevDesktop.Web.adult.js" />
-    <EmbeddedResource Include="..\\vault.js" LogicalName="KeshevDesktop.Web.vault.js" />
+    <EmbeddedResource Include="../vault.js" LogicalName="KeshevDesktop.Web.vault.js" />
     <EmbeddedResource Include="..\manifest.webmanifest" LogicalName="KeshevDesktop.Web.manifest.webmanifest" />
     <EmbeddedResource Include="..\sw.js" LogicalName="KeshevDesktop.Web.sw.js" />
     <EmbeddedResource Include="..\icon.svg" LogicalName="KeshevDesktop.Web.icon.svg" />
