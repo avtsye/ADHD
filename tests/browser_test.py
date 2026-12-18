@@ -59,6 +59,7 @@ try:
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.get_by_role("button", name="משימות מובנות לילד/ה").click()
         assert page.locator("#childStart").is_disabled()
+        page.locator("#childAgeSelect").select_option(label="7–9")
         page.locator("#adultPermission").check()
         assert page.locator("#childStart").is_disabled()
         page.locator("#childWilling").check()
