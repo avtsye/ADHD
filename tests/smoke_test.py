@@ -48,7 +48,7 @@ assert manifest["display"] == "standalone"
 assert (ROOT / manifest["icons"][0]["src"]).exists()
 
 app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-assert "function buildReport" in app_js
+assert "function buildReport" in app_js\nassert "item-response-details" in app_js
 assert "function renderChildResults" in app_js
 assert "function runSignalTask" in app_js
 assert "function runSwitchTask" in app_js
@@ -70,7 +70,7 @@ assert "childTest" in html and "משימות מובנות לילדים" in html
 assert "הילד/ה" in html
 assert "download-cta" not in html
 assert "archive/refs/heads/main.zip" not in html
-assert "adult.js" in html
+assert "class=\"clinical-warning\"" in html\nassert "אינה אבחון רפואי" in html\nassert "adult.js" in html
 assert "vault.js" in html
 assert "vaultOpen" in html and "vaultScreen" in html
 vault_js = (ROOT / "vault.js").read_text(encoding="utf-8")
@@ -79,7 +79,7 @@ assert "keshev:draft" in app_js and "restoreDraft" in app_js
 assert "KeshevVault" in app_js and "adultSave" in (ROOT / "adult.js").read_text(encoding="utf-8")
 adult_js = (ROOT / "adult.js").read_text(encoding="utf-8")
 assert "18 ומעלה" in adult_js
-assert "function report" in adult_js
+assert "function report" in adult_js\nassert "item-response-details" in adult_js\nassert "אזהרה: זה אינו אבחון רפואי" in adult_js
 assert "אינו כלי אבחוני" in adult_js
 assert "localStorage" not in adult_js
 assert "fetch(" not in adult_js
