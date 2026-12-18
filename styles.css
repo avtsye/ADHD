@@ -15,3 +15,25 @@
 /* Child self-guided activities */
 .child-test-shell{max-width:850px;margin:0 auto;padding:36px 0 60px}.child-test-heading{margin-bottom:22px}.child-test-heading h1{font-size:clamp(28px,4vw,42px);margin:10px 0}.child-content{max-width:760px;margin:0 auto}.symbol-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin:22px 0}.symbol-cell{min-height:54px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:25px;cursor:pointer}.symbol-cell.chosen{background:#e6eefc;border:2px solid var(--blue)}.sequence-display{min-height:86px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:42px;letter-spacing:5px;background:#f5f7fb;border-radius:14px;margin:18px 0;padding:14px}.sequence-choices,.rule-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.sequence-choice,.rule-option{min-height:78px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:30px;cursor:pointer}.sequence-choice:disabled{opacity:.35}.rule-option{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.rule-option small{font-size:12px;color:var(--muted)}.child-results p{line-height:1.8}.child-results .task-instructions{background:#f7f9fd;border-radius:10px;padding:14px}.child-test-shell .task-card{margin-bottom:20px}
 @media(max-width:560px){.child-test-shell{padding:24px 0}.symbol-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.symbol-cell{min-height:48px}.sequence-choices,.rule-options{grid-template-columns:repeat(2,minmax(0,1fr))}.child-test-heading h1{font-size:28px}}
+
+
+/* Structured assessment presentation: neutral, quiet and task-focused */
+.structured-intro,.structured-task{max-width:720px;margin:24px auto;padding:clamp(22px,4vw,34px)}
+.structured-task{border-radius:14px;box-shadow:none;border-color:#d7deea}
+.structured-task .task-meta{padding-bottom:14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.stimulus-stage{min-height:190px;margin:22px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f7f8fa;border:1px solid #e0e4eb;border-radius:12px}
+.stimulus-symbol,.single-stimulus{font-size:clamp(68px,12vw,104px);line-height:1.1;font-weight:500;color:#26344a}
+.stimulus-stage small{margin-top:12px;color:var(--muted);font-size:12px}
+.response-area{text-align:center;padding:10px 0 4px}
+.response-area .button{min-width:min(100%,310px);min-height:54px;font-size:16px}
+.response-area .task-instructions{margin-top:12px}
+.rule-banner{padding:14px;background:#f3f5f8;border-right:4px solid #75849a;border-radius:8px;font-size:20px}
+.single-stimulus{text-align:center;padding:18px;margin:12px 0 20px}
+.structured-task .rule-options{max-width:460px;margin-inline:auto}
+.structured-task .rule-option{min-height:64px;border-radius:8px;box-shadow:none}
+.structured-task .sequence-display{font-size:clamp(34px,7vw,54px);letter-spacing:8px;background:#f7f8fa;border:1px solid #e0e4eb}
+.observer-field{display:block;margin:14px 0;font-weight:700}
+.observer-field input{max-width:170px;direction:ltr}
+.structured-task button:focus-visible,.structured-intro button:focus-visible{outline:3px solid #334f85;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.structured-task *{transition:none!important;animation:none!important}}
+@media print{.structured-task,.structured-intro{box-shadow:none;border:1px solid #bbb}}
