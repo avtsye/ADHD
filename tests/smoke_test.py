@@ -1,0 +1,61 @@
+from html.parser import HTMLParser
+from pathlib import Path
+import json
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class AppParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.assets = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            if attrs["id"] in self.ids:
+                raise AssertionError(f"Duplicate HTML id: {attrs['id']}")
+            self.ids.add(attrs["id"])
+        for key in ("src", "href"):
+            value = attrs.get(key, "")
+            if value and not value.startswith(("http://", "https://", "#", "mailto:")):
+                self.assets.append(value)
+
+html = (ROOT / "index.html").read_text(encoding="utf-8")
+parser = AppParser()
+parser.feed(html)
+parser.close()
+
+required_ids = {
+    "welcome", "consent", "assessment", "report", "beginBtn",
+    "consentCheck", "consentContinue", "stageContent", "stageNext",
+    "stageBack", "reportContent", "printReport", "copyReport",
+    "childAge", "installApp"
+}
+missing = required_ids - parser.ids
+assert not missing, f"Missing required HTML ids: {sorted(missing)}"
+
+for asset in parser.assets:
+    if asset.startswith(("data:", "javascript:")):
+        continue
+    path = asset.split("?", 1)[0]
+    if path and not (ROOT / path).exists():
+        raise AssertionError(f"Missing local asset: {path}")
+
+manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+assert manifest["lang"] == "he" and manifest["dir"] == "rtl"
+assert manifest["display"] == "standalone"
+assert (ROOT / manifest["icons"][0]["src"]).exists()
+
+app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+assert "function buildReport" in app_js
+assert "function escapeHtml" in app_js
+assert "register(\"sw.js\")" in app_js
+assert "localStorage" not in app_js
+assert "fetch(" not in app_js
+
+css = (ROOT / "styles.css").read_text(encoding="utf-8")
+assert "@import" not in css, "The app should not require external fonts."
+assert "max-width:800px" in css, "Responsive mobile layout is expected."
+
+print("Smoke checks passed.")
