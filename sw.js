@@ -1,5 +1,5 @@
 const CACHE_NAME = "keshev-shell-v6";
-const APP_FILES = ["index.html", "styles.css", "app.js", "adult.js", "manifest.webmanifest", "icon.svg"];
+const APP_FILES = ["index.html", "styles.css", "app.js", "adult.js", "vault.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
