@@ -32,16 +32,17 @@ const groups=[
 ]}
 ];
 const state={stage:0,answers:{},notes:{duration:"",childhood:"",impact:"",contexts:[],examples:"",strengths:""}};
+let pendingAdultResume=null;
 const screens=["welcome","consent","assessment","report","childTest","adultAssessment"];
 function show(id){screens.concat(["vaultScreen"]).forEach(x=>{const el=$(x);if(el)el.classList.toggle("hidden",x!==id);});window.scrollTo({top:0,behavior:"auto"});}
 function persistDraft(){window.dispatchEvent(new CustomEvent("keshev:draft",{detail:{kind:"adult",draft:{stage:state.stage,answers:state.answers,notes:state.notes}}}));}
-window.KeshevAdult={getDraft:()=>({stage:state.stage,answers:state.answers,notes:state.notes}),restoreDraft:d=>{if(!d||!d.answers||!d.notes)return false;state.stage=Math.max(0,Math.min(3,Number(d.stage)||0));state.answers=d.answers;state.notes=d.notes;if(state.stage<3)render();else context();show("adultAssessment");return true;}};
+window.KeshevAdult={getDraft:()=>({stage:state.stage,answers:state.answers,notes:state.notes}),restoreDraft:d=>{if(!d||!d.answers||!d.notes)return false;pendingAdultResume=d;show("adultAssessment");begin();return true;}};
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function begin(){
 host.innerHTML='<div class="task-card adult-consent"><h2>לפני שמתחילים</h2><p>המסלול מיועד לבני 18 ומעלה. הוא מסייע לארגן תיאור אישי של דפוסי קשב ותפקוד. הוא אינו מאבחן ADHD ואינו מחליף הערכה של איש מקצוע.</p><label class="consent-check"><input id="adultAgeConfirm" type="checkbox"><span>אני בן/בת 18 ומעלה.</span></label><label class="consent-check"><input id="adultConsent" type="checkbox"><span>קראתי והבנתי שהשאלון אינו אבחון רפואי, ואני בוחר/ת להשתתף מרצוני.</span></label><p class="task-instructions">ללא פתיחת הכספת, התשובות נשארות בזיכרון הדף בלבד. כשהכספת פתוחה, טיוטה נשמרת בהצפנה מקומית. אין להזין שם מלא או פרטים מזהים. מומלץ לענות על פי התקופה האחרונה, בדרך כלל כששת החודשים האחרונים, ולא על פי יום חריג.</p><div class="button-row"><button class="button button-primary" id="adultContinue" disabled>התחלת השאלון</button><button class="button button-quiet" id="adultCancel">חזרה</button></div></div>';
 const update=()=>{$("adultContinue").disabled=!($("adultAgeConfirm").checked&&$("adultConsent").checked);};
 $("adultAgeConfirm").addEventListener("change",update);$("adultConsent").addEventListener("change",update);
-$("adultContinue").addEventListener("click",()=>{state.stage=0;render();});$("adultCancel").addEventListener("click",()=>show("welcome"));
+$("adultContinue").addEventListener("click",()=>{if(pendingAdultResume){const d=pendingAdultResume;pendingAdultResume=null;state.stage=Math.max(0,Math.min(3,Number(d.stage)||0));state.answers=d.answers||{};state.notes=d.notes||state.notes;}else{state.stage=0;}render();});$("adultCancel").addEventListener("click",()=>show("welcome"));
 }
 function render(){
 const g=groups[state.stage];
