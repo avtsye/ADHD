@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Keshev</AssemblyName>
+    <RootNamespace>KeshevDesktop</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\index.html" LogicalName="KeshevDesktop.Web.index.html" />
+    <EmbeddedResource Include="..\styles.css" LogicalName="KeshevDesktop.Web.styles.css" />
+    <EmbeddedResource Include="..\app.js" LogicalName="KeshevDesktop.Web.app.js" />
+    <EmbeddedResource Include="..\adult.js" LogicalName="KeshevDesktop.Web.adult.js" />
+    <EmbeddedResource Include="..\manifest.webmanifest" LogicalName="KeshevDesktop.Web.manifest.webmanifest" />
+    <EmbeddedResource Include="..\sw.js" LogicalName="KeshevDesktop.Web.sw.js" />
+    <EmbeddedResource Include="..\icon.svg" LogicalName="KeshevDesktop.Web.icon.svg" />
+  </ItemGroup>
+</Project>
