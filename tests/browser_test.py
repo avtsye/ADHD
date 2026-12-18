@@ -53,6 +53,7 @@ try:
         assert page.get_by_role("button", name="המשך מטיוטה שמורה").is_visible()
         page.get_by_role("button", name="המשך מטיוטה שמורה").click()
         assert page.locator("#stageTitle").inner_text() == "שאלון תצפית להורה"
+        page.get_by_role("button", name="התיקים והמפגשים שלי").click()
         stored = page.evaluate("localStorage.getItem('keshev-vault-v1')")
         assert "תיק בדיקה" not in stored and "מפגש תצפית" not in stored
         page.get_by_role("button", name="נעילה").click()
