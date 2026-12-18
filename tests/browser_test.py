@@ -36,6 +36,7 @@ try:
         page.locator("#impactSelect").select_option(label="מפריעה לעיתים")
         page.get_by_role("button", name="הצגת הסיכום").click()
         assert page.get_by_role("heading", name="דוח תצפית על הילד/ה").is_visible()
+        assert page.locator("#reportContent img").count() == 0
         page.get_by_role("button", name="שמירת המפגש בתיק").click()
         page.locator("#vaultPassword").fill("test-password-123")
         page.get_by_role("button", name="יצירה").click()
@@ -53,7 +54,9 @@ try:
             page.get_by_role("button", name="ייצוא גיבוי מוצפן").click()
         download = download_info.value
         assert download.suggested_filename.endswith(".json")
+        page.set_viewport_size({"width": 390, "height": 844})
         page.goto(base + "/index.html")
+        assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         page.get_by_role("button", name="משימות מובנות לילד/ה").click()
         assert page.locator("#childStart").is_disabled()
         page.locator("#adultPermission").check()
