@@ -22,5 +22,6 @@ jobs:
           python-version: "3.12"
       - name: Check JavaScript syntax
         run: node --check app.js
+          node --check adult.js
       - name: Run static smoke checks
         run: python tests/smoke_test.py
