@@ -52,6 +52,8 @@ try:
         page.get_by_role("button", name="התיקים והמפגשים שלי").click()
         assert page.get_by_role("button", name="המשך מטיוטה שמורה").is_visible()
         page.get_by_role("button", name="המשך מטיוטה שמורה").click()
+        page.locator("#consentCheck").check()
+        page.get_by_role("button", name="המשך לשאלון").click()
         assert page.locator("#stageTitle").inner_text() == "שאלון תצפית להורה"
         page.get_by_role("button", name="התיקים והמפגשים שלי").click()
         stored = page.evaluate("localStorage.getItem('keshev-vault-v1')")
