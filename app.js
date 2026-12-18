@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const $=id=>document.getElementById(id);
-const screens=["welcome","consent","assessment","report","childTest"];
+const screens=["welcome","consent","assessment","report","childTest","adultAssessment"];
 const state={stage:0,answers:{},notes:{home:"",school:"",duration:"",impact:"",support:""},reportText:"",childSummary:null,parentReportReady:false};
 const scale=["כמעט אף פעם","לעיתים רחוקות","לפעמים","לעיתים קרובות"];
 const questions=[
