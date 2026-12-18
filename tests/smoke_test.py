@@ -86,6 +86,8 @@ assert "fetch(" not in adult_js
 assert (ROOT / "desktop" / "KeshevDesktop.csproj").exists()
 assert (ROOT / "desktop" / "MainForm.cs").exists()
 assert "EmbeddedResource" in (ROOT / "desktop" / "KeshevDesktop.csproj").read_text(encoding="utf-8")
+assert "KeshevDesktop.Web.vault.js" in (ROOT / "desktop" / "KeshevDesktop.csproj").read_text(encoding="utf-8")
+assert '["vault.js"]' in (ROOT / "desktop" / "MainForm.cs").read_text(encoding="utf-8")
 assert (ROOT / ".github" / "workflows" / "windows-exe.yml").exists()
 
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
