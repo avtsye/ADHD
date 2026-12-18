@@ -62,6 +62,23 @@ try:
         assert page.locator("#childStart").is_enabled()
         page.get_by_role("button", name="התחלת המפגש").click()
         assert "משימה 1 מתוך 4" in page.locator("#childTitle").inner_text()
+        page.locator("#stopChild").click()
+        page.locator("#exitStopped").click()
+        page.get_by_role("button", name="מסלול מבוגרים").click()
+        page.locator("#adultAgeConfirm").check()
+        page.locator("#adultConsent").check()
+        page.get_by_role("button", name="התחלת השאלון").click()
+        for i in range(18):
+            page.locator(f'.adult-question .answer[data-q="{i}"][data-v="2"]').click()
+            if i in (5, 11):
+                page.locator("#adultNext").click()
+        page.locator("#adultExamples").fill("דוגמה לתהליך בדיקה")
+        page.get_by_role("button", name="הפקת סיכום").click()
+        assert page.get_by_role("heading", name="סיכום אישי — מבוגרים").is_visible()
+        page.get_by_role("button", name="שמירת המפגש בתיק").click()
+        page.locator("#vaultPassword").fill("test-password-123")
+        page.get_by_role("button", name="פתיחה").click()
+        assert "מפגש תיעוד עצמי" in page.locator("#vaultSessions").inner_text()
         assert not external, f"Unexpected external requests: {external}"
         browser.close()
 finally:
