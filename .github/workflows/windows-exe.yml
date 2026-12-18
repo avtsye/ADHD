@@ -56,7 +56,6 @@ jobs:
           --self-contained false
           -p:PublishSingleFile=true
           -p:IncludeAllContentForSelfExtract=true
-          -p:EnableCompressionInSingleFile=true
           -p:DebugType=None
           -p:DebugSymbols=false
           --output publish-framework-dependent
