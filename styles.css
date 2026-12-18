@@ -73,3 +73,9 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media(max-width:600px){.top-actions{flex-wrap:wrap}.top-actions .privacy-note{display:none}.vault-form{grid-template-columns:1fr}.vault-form .button{width:100%}}
 @media print{.topbar,.footer,.report-actions,.stage-controls,.button-row,.vault-toolbar,.vault-actions{display:none!important}.shell,.vault-shell{max-width:none;padding:0}.report-card,.vault-card{break-inside:avoid;box-shadow:none}}
+
+.distribution-bar{display:flex;width:100%;height:12px;overflow:hidden;border-radius:8px;background:#edf0f5;margin:14px 0 6px;direction:ltr}
+.distribution-bar span:nth-child(1){background:#5477d6}
+.distribution-bar span:nth-child(2){background:#82a9a0}
+.distribution-bar span:nth-child(3){background:#c5ccd8}
+.chart-legend{font-size:11px!important;color:var(--muted)!important;margin-top:4px!important}
