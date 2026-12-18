@@ -1,0 +1,54 @@
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+    def log_message(self, *args):
+        pass
+
+server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}"
+try:
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        external = []
+        page.on("request", lambda req: external.append(req.url) if not req.url.startswith(base) else None)
+        page.goto(base + "/index.html")
+        assert page.locator("html").get_attribute("dir") == "rtl"
+        page.get_by_role("button", name="שאלון להורים").click()
+        page.locator("#consentCheck").check()
+        page.get_by_role("button", name="המשך לשאלון").click()
+        assert page.locator(".question-card").count() == 16
+        page.get_by_role("button", name="המשך", exact=True).click()
+        assert "נותרו" in page.locator("#toast").inner_text()
+        for i in range(16):
+            page.locator(f'.answer[data-q="{i}"][data-v="2"]').click()
+        page.get_by_role("button", name="המשך", exact=True).click()
+        page.locator("#homeExample").fill("דוגמה לבדיקת שמירה\nשורה שנייה")
+        page.get_by_role("button", name="המשך", exact=True).click()
+        page.locator("#durationSelect").select_option(label="יותר מחצי שנה")
+        page.locator("#impactSelect").select_option(label="מפריעה לעיתים")
+        page.get_by_role("button", name="הצגת הסיכום").click()
+        assert page.get_by_role("heading", name="דוח תצפית על הילד/ה").is_visible()
+        page.get_by_role("button", name="שמירת המפגש בתיק").click()
+        page.locator("#vaultPassword").fill("test-password-123")
+        page.get_by_role("button", name="יצירה").click()
+        page.locator("#vaultProfileName").fill("תיק בדיקה")
+        page.get_by_role("button", name="יצירת תיק").click()
+        assert "מפגש תצפית" in page.locator("#vaultSessions").inner_text()
+        async_download = page.expect_download()
+        with async_download as download_info:
+            page.get_by_role("button", name="ייצוא גיבוי מוצפן").click()
+        download = download_info.value
+        assert download.suggested_filename.endswith(".json")
+        assert not external, f"Unexpected external requests: {external}"
+        browser.close()
+finally:
+    server.shutdown()
+print("Browser end-to-end checks passed.")
