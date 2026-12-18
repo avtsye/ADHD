@@ -21,7 +21,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check JavaScript syntax
-        run: node --check app.js
+        run: |
+          node --check app.js
           node --check adult.js
+          node --check vault.js
       - name: Run static smoke checks
         run: python tests/smoke_test.py
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Run browser end-to-end tests
+        run: python tests/browser_test.py
