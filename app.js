@@ -110,7 +110,10 @@ function runSignalTask(n,practice=false){
 cancelTimers();child.phase=n;child.index=0;child.taskStarted=performance.now();
 const total=practice?4:(n===1?32:24);
 const target=n===1?"●":"■",nonTarget=n===1?["▲","■","◆"]:["▲","●","◆"];
-const trials=Array.from({length:total},(_,i)=>({target:practice?i%2===0:Math.random()<0.32,symbol:""}));
+const targetCount=Math.round(total*0.25);
+const targetFlags=practice?Array.from({length:total},(_,i)=>i%2===0):Array.from({length:total},(_,i)=>i<targetCount);
+if(!practice){for(let i=targetFlags.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[targetFlags[i],targetFlags[j]]=[targetFlags[j],targetFlags[i]];}}
+const trials=Array.from({length:total},(_,i)=>({target:targetFlags[i],symbol:""}));
 trials.forEach(t=>t.symbol=t.target?target:nonTarget[(Math.random()*nonTarget.length)|0]);
 child.trial={n,practice,trials,index:0,current:null,responded:false,shownAt:0,deadline:null};
 showSignalTrial();
