@@ -1,4 +1,4 @@
-const CACHE_NAME = "keshev-shell-v6";
+const CACHE_NAME = "keshev-shell-v7";
 const APP_FILES = ["index.html", "styles.css", "app.js", "adult.js", "vault.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
