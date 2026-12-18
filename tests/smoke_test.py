@@ -29,7 +29,7 @@ parser.close()
 required_ids = {
     "welcome", "consent", "assessment", "report", "childTest", "adultAssessment", "adultContent", "adultBeginBtn", "beginBtn", "childBeginBtn",
     "consentCheck", "consentContinue", "stageContent", "stageNext",
-    "stageBack", "reportContent", "printReport", "copyReport",
+    "stageBack", "reportContent", "printReport", "copyReport", "saveParentReport",
     "childAge", "installApp", "startChildFromReport"
 }
 missing = required_ids - parser.ids
