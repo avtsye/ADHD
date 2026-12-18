@@ -79,6 +79,14 @@ try:
         page.locator("#vaultPassword").fill("test-password-123")
         page.get_by_role("button", name="פתיחה").click()
         assert "מפגש תיעוד עצמי" in page.locator("#vaultSessions").inner_text()
+        picks = page.locator(".compare-session")
+        assert picks.count() == 2
+        picks.nth(0).check()
+        assert page.locator("#vaultCompare").is_disabled()
+        picks.nth(1).check()
+        assert page.locator("#vaultCompare").is_enabled()
+        page.locator("#vaultCompare").click()
+        assert "השוואת שני מפגשים" in page.locator("#vaultRecord").inner_text()
         assert not external, f"Unexpected external requests: {external}"
         browser.close()
 finally:
