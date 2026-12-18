@@ -71,6 +71,12 @@ assert "הילד/ה" in html
 assert "download-cta" not in html
 assert "archive/refs/heads/main.zip" not in html
 assert "adult.js" in html
+assert "vault.js" in html
+assert "vaultOpen" in html and "vaultScreen" in html
+vault_js = (ROOT / "vault.js").read_text(encoding="utf-8")
+assert "AES-GCM" in vault_js and "PBKDF2" in vault_js
+assert "keshev:draft" in app_js and "restoreDraft" in app_js
+assert "KeshevVault" in app_js and "adultSave" in (ROOT / "adult.js").read_text(encoding="utf-8")
 adult_js = (ROOT / "adult.js").read_text(encoding="utf-8")
 assert "18 ומעלה" in adult_js
 assert "function report" in adult_js
