@@ -27,7 +27,7 @@ parser.feed(html)
 parser.close()
 
 required_ids = {
-    "welcome", "consent", "assessment", "report", "childTest", "beginBtn", "childBeginBtn",
+    "welcome", "consent", "assessment", "report", "childTest", "adultAssessment", "adultContent", "adultBeginBtn", "beginBtn", "childBeginBtn",
     "consentCheck", "consentContinue", "stageContent", "stageNext",
     "stageBack", "reportContent", "printReport", "copyReport",
     "childAge", "installApp", "startChildFromReport"
@@ -68,7 +68,19 @@ assert (ROOT / "sw.js").exists()
 assert "CACHE_NAME" in (ROOT / "sw.js").read_text(encoding="utf-8")
 assert "childTest" in html and "משימות מובנות לילדים" in html
 assert "הילד/ה" in html
-assert "download-cta" in html
+assert "download-cta" not in html
+assert "archive/refs/heads/main.zip" not in html
+assert "adult.js" in html
+adult_js = (ROOT / "adult.js").read_text(encoding="utf-8")
+assert "18 ומעלה" in adult_js
+assert "function report" in adult_js
+assert "אינו כלי אבחוני" in adult_js
+assert "localStorage" not in adult_js
+assert "fetch(" not in adult_js
+assert (ROOT / "desktop" / "KeshevDesktop.csproj").exists()
+assert (ROOT / "desktop" / "MainForm.cs").exists()
+assert "EmbeddedResource" in (ROOT / "desktop" / "KeshevDesktop.csproj").read_text(encoding="utf-8")
+assert (ROOT / ".github" / "workflows" / "windows-exe.yml").exists()
 
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
 assert "@import" not in css, "The app should not require external fonts."
