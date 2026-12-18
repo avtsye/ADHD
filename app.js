@@ -110,9 +110,9 @@ function runSignalTask(n,practice=false){
 cancelTimers();child.phase=n;child.index=0;child.taskStarted=performance.now();
 const total=practice?4:(n===1?32:24);
 const target=n===1?"●":"■",nonTarget=n===1?["▲","■","◆"]:["▲","●","◆"];
-const trials=Array.from({length:total},(_,i)=>({target:practice?i%2===0:(i%4===0||i%7===0),symbol:""}));
+const trials=Array.from({length:total},(_,i)=>({target:practice?i%2===0:Math.random()<0.32,symbol:""}));
 trials.forEach(t=>t.symbol=t.target?target:nonTarget[(Math.random()*nonTarget.length)|0]);
-child.trial={n,practice,trials,current:null,responded:false,shownAt:0,deadline:null};
+child.trial={n,practice,trials,index:0,current:null,responded:false,shownAt:0,deadline:null};
 showSignalTrial();
 }
 function showSignalTrial(){
@@ -120,14 +120,14 @@ const t=child.trial;if(t.index>=t.trials.length){finishSignal();return;}
 const item=t.trials[t.index];t.current=item;t.responded=false;t.shownAt=performance.now();
 taskStimulus(item.symbol,t.n===1?"לחצו רק כאשר מופיע עיגול מלא.": "לחצו רק כאשר מופיע ריבוע.");
 const btn=$("respondBtn");btn.disabled=false;
-trialTimer=setTimeout(()=>{if(!t.responded){if(!t.practice)t.trials[t.index].outcome=item.target?"omission":"correct_reject";nextSignal();}},900);
+trialTimer=setTimeout(()=>{if(!t.responded){if(!t.practice)t.trials[t.index].outcome=item.target?"omission":"correct_reject";nextSignal();}},child.age==="4–6"?1400:child.age==="7–9"?1150:900);
 }
 function recordResponse(){
 const t=child.trial;if(!t||t.responded)return;t.responded=true;clearTimeout(trialTimer);
 const rt=Math.round(performance.now()-t.shownAt);if(!t.practice)t.current.outcome=t.current.target?"hit":"commission",t.current.rt=rt;
 nextSignal();
 }
-function nextSignal(){const t=child.trial;t.index++;taskTimer=setTimeout(showSignalTrial,450);}
+function nextSignal(){const t=child.trial;t.index++;taskTimer=setTimeout(showSignalTrial,child.age==="4–6"?700:child.age==="7–9"?550:450);}
 function finishSignal(){
 const t=child.trial;
 if(t.practice){renderTaskIntro(t.n===1?1:2);childHeader("תרגול הסתיים","כעת מתחילה המשימה עצמה. שימו לב לכלל והגיבו רק כאשר מופיע הסימן המבוקש.");$("childContent").innerHTML='<div class="task-card"><p>התרגול הסתיים. האם ההוראה ברורה?</p><div class="button-row"><button class="button button-primary" id="beginMeasured" type="button">התחלת המשימה</button><button class="button button-secondary" id="repeatInstruction" type="button">חזרה על ההוראה</button><button class="button button-quiet" id="stopChild" type="button">עצירה</button></div></div>';$("beginMeasured").addEventListener("click",()=>runSignalTask(t.n,false));$("repeatInstruction").addEventListener("click",()=>renderTaskIntro(t.n));$("stopChild").addEventListener("click",stopChild);return;}
@@ -140,7 +140,7 @@ if(t.n===1)renderTaskIntro(2);else renderTaskIntro(3);
 function runSwitchTask(practice=false){
 cancelTimers();child.phase=3;child.index=0;const total=practice?4:16;
 const shapes=["●","■","▲"];const trials=Array.from({length:total},(_,i)=>{const rule=Math.floor(i/4)%2===0?"צורה עגולה":"צורה בעלת פינות";const options=shapes.slice();const target=rule==="צורה עגולה"?"●":"■";const shown=options[(Math.random()*options.length)|0];return {rule,shown,target,options,correct:shown===target};});
-child.trial={practice,trials,index:0};showSwitchTrial();
+child.trial={practice,trials,index:0,correct:0};showSwitchTrial();
 }
 function showSwitchTrial(){
 const t=child.trial;if(t.index>=t.trials.length){if(t.practice){childHeader("תרגול הסתיים","כעת מתחילה המשימה. קראו את הכלל מחדש בכל מקטע.");$("childContent").innerHTML='<div class="task-card"><p>האם הכלל ברור?</p><button class="button button-primary" id="beginMeasured">התחלת המשימה</button><button class="button button-secondary" id="repeatInstruction">חזרה על ההוראה</button><button class="button button-quiet" id="stopChild">עצירה</button></div>';$("beginMeasured").addEventListener("click",()=>runSwitchTask(false));$("repeatInstruction").addEventListener("click",()=>renderTaskIntro(3));$("stopChild").addEventListener("click",stopChild);}else{child.results.switching={correct:child.trial.correct,total:child.trial.trials.length};renderTaskIntro(4);}return;}
