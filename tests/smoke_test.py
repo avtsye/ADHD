@@ -52,10 +52,10 @@ assert "function buildReport" in app_js
 assert "function escapeHtml" in app_js
 assert "register(\"sw.js\")" in app_js
 assert "localStorage" not in app_js
-assert "fetch(" not in app_js
+assert "fetch(" not in app_js\nassert (ROOT / "sw.js").exists()\nassert "CACHE_NAME" in (ROOT / "sw.js").read_text(encoding="utf-8")\nassert "הילד/ה" in html\nassert "download-cta" in html
 
 css = (ROOT / "styles.css").read_text(encoding="utf-8")
-assert "@import" not in css, "The app should not require external fonts."
+assert "@import" not in css, "The app should not require external fonts."\nassert "fonts.googleapis.com" not in css
 assert "max-width:800px" in css, "Responsive mobile layout is expected."
 
 print("Smoke checks passed.")
