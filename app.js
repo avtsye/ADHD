@@ -2,25 +2,25 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const screens = ["welcome","consent","assessment","report"];
-  const state = {stage:0,answers:{},focus:null,memory:null,reportText:""};
+  const state = {stage:0,answers:{},focus:null,memory:null,notes:{home:"",school:"",duration:"",impact:"",support:""},reportText:""};
   const scale = ["כמעט אף פעם","לעיתים רחוקות","לפעמים","לעיתים קרובות"];
   const questions = [
-    ["כשאני מתחיל/ה משימה, קל לי להישאר איתה עד סופה.","מיקוד"],
-    ["רעשים, תנועה או שיחות בסביבה מסיטים את תשומת הלב שלי.","מיקוד"],
-    ["אני מוצא/ת את עצמי עובר/ת בין כמה דברים בלי להשלים אותם.","מיקוד"],
-    ["גם כשמשהו מעניין אותי, קשה לי לפעמים לשמור על רצף לאורך זמן.","מיקוד"],
-    ["אני שם/ה לב שפספסתי פרטים בהוראות או בטקסט שקראתי.","מיקוד"],
-    ["אני דוחה התחלה של משימה גם כשברור לי מה צריך לעשות.","התחלה"],
-    ["קשה לי להעריך כמה זמן תדרוש ממני משימה.","התארגנות"],
-    ["אני מצליח/ה לפרק משימה גדולה לשלבים קטנים וברורים.","התארגנות",true],
-    ["אני זוכר/ת מה תכננתי לעשות בלי להזדקק לתזכורת.","זיכרון",true],
-    ["אני שוכח/ת פרטים או הוראות שנאמרו לי לפני זמן קצר.","זיכרון"],
-    ["כשיש כמה הוראות ברצף, קשה לי לזכור את כולן.","זיכרון"],
-    ["אני מצליח/ה לחזור למשימה אחרי הפרעה קצרה.","התמדה",true],
-    ["משימות ארוכות גורמות לי לאבד עניין או להתעייף מהר.","התמדה"],
-    ["אני בודק/ת את העבודה שלי ומבחין/ה בטעויות לפני סיום.","בקרה",true],
-    ["אני מאבד/ת חפצים או מתקשה לזכור היכן הנחתי אותם.","התארגנות"],
-    ["אני מרגיש/ה שהביצוע שלי משתנה מאוד לפי המקום או השעה.","הקשר"]
+    ["הילד/ה מצליח/ה להישאר עם משימה עד סופה.","מיקוד",true],
+    ["רעשים, תנועה או שיחות בסביבה מסיטים את תשומת הלב של הילד/ה.","מיקוד"],
+    ["הילד/ה עובר/ת בין כמה דברים בלי להשלים אותם.","מיקוד"],
+    ["גם כשמשהו מעניין את הילד/ה, קשה לו/לה לשמור על רצף לאורך זמן.","מיקוד"],
+    ["הילד/ה מפספס/ת פרטים בהוראות או במשימות.","מיקוד"],
+    ["הילד/ה מתקשה להתחיל משימה גם כשההוראות ברורות.","התחלה"],
+    ["הילד/ה מתקשה להיערך למשימה ולנהל את הזמן הנדרש לה.","התארגנות"],
+    ["הילד/ה מצליח/ה לפרק משימה גדולה לשלבים קטנים וברורים.","התארגנות",true],
+    ["הילד/ה זוכר/ת מה תכנן/ה לעשות בלי להזדקק לתזכורת.","זיכרון",true],
+    ["הילד/ה שוכח/ת פרטים או הוראות שנאמרו זמן קצר קודם לכן.","זיכרון"],
+    ["כשיש כמה הוראות ברצף, קשה לילד/ה לזכור את כולן.","זיכרון"],
+    ["הילד/ה מצליח/ה לחזור למשימה אחרי הפרעה קצרה.","התמדה",true],
+    ["במשימות ארוכות הילד/ה מאבד/ת עניין או מתעייף/ת מהר.","התמדה"],
+    ["הילד/ה בודק/ת את העבודה ומבחין/ה בטעויות לפני סיום.","בקרה",true],
+    ["הילד/ה מאבד/ת חפצים או מתקשה לזכור היכן הניח/ה אותם.","התארגנות"],
+    ["היכולת של הילד/ה להתרכז משתנה לפי המקום, השעה או סוג הפעילות.","הקשר"]
   ];
   const letters = "שכמנרתלספב";
   const targetPositions = new Set([5,12,19,26,33,40,47]);
@@ -38,8 +38,8 @@
   $("restartTop").addEventListener("click",reset);
   $("restartReport").addEventListener("click",reset);
   function renderStage(){
-    const titles=["שאלון אישי","משימת מיקוד","משימת זיכרון"];
-    const desc=["בחר/י את התשובה שמתארת בצורה הטובה ביותר את החוויה שלך בתקופה האחרונה.","במשימה הבאה סמן/י את כל האותיות ש׳ מופיעות ברשת. אין מגבלת זמן; עבוד/י בקצב נוח.","נצפה ברצף קצר של ספרות. לאחר שייעלם, הקלד/י את הרצף כפי שזכרת."];
+    const titles=["שאלון תצפית להורה","דוגמאות מהיום־יום","משך והשפעה"];
+    const desc=["בחר/י את התשובה שמתארת בצורה הטובה ביותר את מה שראית אצל הילד/ה בתקופה האחרונה.","תעד/י דוגמאות ממשיות מהבית וממסגרות נוספות, ככל שידוע לך.","תעד/י את משך הזמן ואת ההשפעה על חיי היום־יום."];
     $("stageTitle").textContent=titles[state.stage];
     $("stageEyebrow").textContent="שלב "+(state.stage+1)+" מתוך 3";
     $("stageDescription").textContent=desc[state.stage];
@@ -57,46 +57,46 @@
     $("stageContent").querySelectorAll(".answer").forEach(b=>b.addEventListener("click",()=>{state.answers[b.dataset.q]=Number(b.dataset.v);renderQuestions();}));
   }
   function renderFocus(){
-    const chosenCount=focusSelected.size;
-    $("stageContent").innerHTML='<div class="task-card"><span class="report-pill">משימה 1 · הבחנה חזותית</span><h3>סמן/י את כל האותיות ש׳</h3><p class="task-instructions">לחיצה על אות מסמנת אותה. אפשר לבטל סימון בלחיצה נוספת. בסיום לחץ/י על ״בדיקת המשימה״.</p><div class="task-meta"><span>נבחרו: <b id="selectedCount">'+chosenCount+'</b></span><span>מספר פריטים: 50</span></div><div class="letter-grid">'+focusItems.map(x=>'<button type="button" class="letter-cell '+(x.ch==="ש"?"target":"")+' '+(focusSelected.has(x.id)?"chosen":"")+'" data-id="'+x.id+'" aria-pressed="'+focusSelected.has(x.id)+'">'+x.ch+'</button>').join("")+'</div><button type="button" class="button button-secondary" id="checkFocus">בדיקת המשימה</button><div id="focusFeedback" aria-live="polite"></div></div>';
-    $("stageContent").querySelectorAll(".letter-cell").forEach(b=>b.addEventListener("click",()=>{const id=Number(b.dataset.id);focusSelected.has(id)?focusSelected.delete(id):focusSelected.add(id);b.classList.toggle("chosen",focusSelected.has(id));b.setAttribute("aria-pressed",String(focusSelected.has(id)));$("selectedCount").textContent=focusSelected.size;state.focus=null;}));
-    $("checkFocus").addEventListener("click",()=>{const targets=focusItems.filter(x=>x.target);const hits=targets.filter(x=>focusSelected.has(x.id)).length;const falseAlarms=focusItems.filter(x=>!x.target&&focusSelected.has(x.id)).length;state.focus={hits,total:targets.length,falseAlarms,selected:focusSelected.size};$("focusFeedback").innerHTML='<div class="task-feedback">המשימה נשמרה. סימנת '+hits+' מתוך '+targets.length+' פריטי מטרה, וסימנת '+falseAlarms+' פריטים שאינם מטרה. הנתון מתאר את הביצוע במשימה הזאת בלבד.</div>';});
+    $("stageContent").innerHTML='<div class="task-card"><span class="report-pill">שלב 2 · דוגמאות מהיום־יום</span><h3>תעד/י דוגמאות שראית בפועל</h3><p class="task-instructions">תיאור קצר של מצבים ממשיים עוזר להבין את ההקשר. אין צורך לציין שמות או פרטים מזהים. אפשר להשאיר שדה ריק.</p><label for="homeExample">דוגמה מהבית או מהשגרה</label><textarea id="homeExample" class="observation-input" rows="4" placeholder="למשל: בזמן הכנת שיעורי בית..."></textarea><label for="schoolExample">דוגמה ממסגרת לימודית או חברתית (אם ידועה לך)</label><textarea id="schoolExample" class="observation-input" rows="4" placeholder="למשל: לפי דיווח הצוות החינוכי..."></textarea><p class="task-instructions">כדאי לתאר מה קרה, באיזו תדירות, ומה עזר — בלי להסיק מסקנה או להצמיד תווית.</p></div>';
+    $("homeExample").value=state.notes.home;
+    $("schoolExample").value=state.notes.school;
+    $("homeExample").addEventListener("input",e=>state.notes.home=e.target.value);
+    $("schoolExample").addEventListener("input",e=>state.notes.school=e.target.value);
   }
   function renderMemory(){
-    const seq="58317";
-    state.memory={sequence:seq,shown:false,answer:""};
-    $("stageContent").innerHTML='<div class="task-card"><span class="report-pill">משימה 2 · זיכרון קצר</span><h3>התבונן/י ברצף הספרות</h3><p class="task-instructions">קח/י כמה רגעים להתבונן ברצף. כשתהיה/י מוכן/ה, לחץ/י על הכפתור כדי להסתיר אותו ולהקליד את מה שזכרת.</p><div class="memory-sequence" id="memorySequence" aria-label="רצף ספרות">'+seq+'</div><button type="button" class="button button-secondary" id="hideMemory">הסתרת הרצף</button><div id="memoryEntry" class="hidden"><label for="memoryAnswer">הקלד/י את הרצף שזכרת</label><input id="memoryAnswer" class="memory-input" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="•••••"><p class="task-instructions">אין צורך לנחש. אפשר להשאיר ריק אם אינך זוכר/ת.</p></div><div id="memoryFeedback"></div></div>';
-    $("hideMemory").addEventListener("click",()=>{state.memory.shown=true;$("memorySequence").textContent="•••••";$("hideMemory").disabled=true;$("memoryEntry").classList.remove("hidden");$("memoryAnswer").focus();});
-    $("memoryAnswer")?.addEventListener("input",e=>state.memory.answer=e.target.value.replace(/\D/g,"").slice(0,5));
+    $("stageContent").innerHTML='<div class="task-card"><span class="report-pill">שלב 3 · משך והשפעה</span><h3>כמה זמן אתם מבחינים בדפוס, ועד כמה הוא משפיע?</h3><p class="task-instructions">בחר/י את התיאור הקרוב ביותר. אין כאן תשובה נכונה או ציון; המידע נועד לסייע בשיחה מקצועית.</p><label for="durationSelect">משך הזמן שבו שמתם לב לקשיים</label><select id="durationSelect" class="observation-select"><option value="">לא בטוח/ה</option><option>פחות מחודש</option><option>חודש עד חצי שנה</option><option>יותר מחצי שנה</option><option>לאורך כמה שנים</option></select><label for="impactSelect">השפעה על חיי היום־יום</label><select id="impactSelect" class="observation-select"><option value="">לא בטוח/ה</option><option>כמעט שאינה מפריעה</option><option>מפריעה לעיתים</option><option>מפריעה באופן תדיר</option><option>מקשה באופן משמעותי בכמה תחומים</option></select><label for="supportNotes">מה עוזר לילד/ה, או באילו תנאים קל יותר?</label><textarea id="supportNotes" class="observation-input" rows="4" placeholder="אפשר לתאר התאמות, שגרה, תמיכה או תנאים מועילים."></textarea></div>';
+    $("durationSelect").value=state.notes.duration;
+    $("impactSelect").value=state.notes.impact;
+    $("supportNotes").value=state.notes.support||"";
+    $("durationSelect").addEventListener("change",e=>state.notes.duration=e.target.value);
+    $("impactSelect").addEventListener("change",e=>state.notes.impact=e.target.value);
+    $("supportNotes").addEventListener("input",e=>state.notes.support=e.target.value);
   }
   $("stageBack").addEventListener("click",()=>{if(state.stage>0){state.stage--;renderStage();}});
   $("stageNext").addEventListener("click",()=>{
     if(state.stage===0){const answered=Object.keys(state.answers).length;if(answered<questions.length){toast("נותרו "+(questions.length-answered)+" שאלות ללא מענה. אפשר להמשיך רק לאחר מענה על כולן.");return;}}
-    if(state.stage===1&&!state.focus){toast("יש להשלים את משימת המיקוד באמצעות כפתור בדיקת המשימה.");return;}
-    if(state.stage===2){if(!state.memory?.shown){toast("תחילה יש להסתיר את רצף הספרות.");return;}state.memory.answer=$("memoryAnswer").value.replace(/\D/g,"").slice(0,5);state.memory.correct=state.memory.answer===state.memory.sequence;buildReport();show("report");return;}
+
+    if(state.stage===2){buildReport();show("report");return;}
     state.stage++;renderStage();
   });
   function domainSummary(){
     const domains={};
     questions.forEach((q,i)=>{const d=q[1];if(!domains[d])domains[d]=[];let v=state.answers[i];if(q[2])v=3-v;domains[d].push(v);});
-    return Object.entries(domains).map(([name,vals])=>({name,mean:vals.reduce((a,b)=>a+b,0)/vals.length,count:vals.length}));
+    return Object.entries(domains).map(([name,vals])=>({name,total:vals.length,often:vals.filter(v=>v===3).length,sometimes:vals.filter(v=>v===2).length,rare:vals.filter(v=>v<=1).length}));
   }
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
   function buildReport(){
     const summaries=domainSummary();
-    const labels=["מעט ביטוי בתשובות","ביטוי מתון בתשובות","ביטוי בולט יחסית בתשובות"];
-    const cards=summaries.map(d=>{const level=d.mean<1?"נמוך יחסית":d.mean<2?"בינוני":"בולט יחסית";return '<article class="report-card"><span class="report-pill">'+d.name+'</span><h3>'+level+'</h3><p>על פי התשובות בתחום זה, נרשם ממוצע תיאורי של '+d.mean.toFixed(1)+' מתוך 3. אין לפרש נתון זה כציון רפואי או כהשוואה לאוכלוסייה.</p></article>';}).join("");
-    const focus=state.focus||{hits:0,total:7,falseAlarms:0};
-    const mem=state.memory||{correct:false,answer:""};
-    const focusText='במשימת המיקוד סומנו '+focus.hits+' מתוך '+focus.total+' אותיות מטרה, לצד '+focus.falseAlarms+' סימונים נוספים.';
-    const memoryText=mem.correct?'הוקלד רצף הספרות במדויק.':'הרצף שהוקלד לא תאם במלואו לרצף שהוצג.'; 
-    const strengths=summaries.filter(d=>d.mean<1.5).map(d=>d.name);
-    const attention=summaries.filter(d=>d.mean>=2).map(d=>d.name);
-    const strengthsText=strengths.length?'בתשובות שלך הופיעו פחות קשיים מדווחים בתחומים: '+strengths.join(", ")+'.':'לא בלט תחום אחד עם מעט קשיים מדווחים; כדאי לעיין בתשובות ובהקשר שלהן.';
-    const attentionText=attention.length?'תחומים שכדאי לבדוק לעומק בשיחה: '+attention.join(", ")+'.':'לא הופיע תחום עם ריבוי גבוה במיוחד של קשיים מדווחים בשאלון זה.';
-    $("reportContent").innerHTML='<div class="report-grid">'+cards+'<article class="report-card wide"><span class="report-pill">ביצוע במשימות</span><h3>תוצאות נקודתיות</h3><p>'+focusText+' '+memoryText+' המשימות קצרות ולא מתוקננות; תוצאה בודדת יכולה להשתנות לפי עייפות, היכרות, תנאי הסביבה וגורמים נוספים.</p></article><article class="report-card"><span class="report-pill">נקודות שכדאי לשמר</span><h3>מה עשוי לסייע לך</h3><p>'+strengthsText+'</p></article><article class="report-card"><span class="report-pill">נושאים להתבוננות</span><h3>מה כדאי לברר</h3><p>'+attentionText+'</p></article><article class="report-card wide"><span class="report-pill">הצעות מעשיות לניסיון</span><h3>צעדים קטנים שאפשר לבדוק</h3><p>• לחלק משימה גדולה לצעד ראשון של 10 דקות.<br>• לכתוב הוראות ורעיונות במקום להסתמך על הזיכרון בלבד.<br>• לצמצם הסחות בסביבת העבודה ולתכנן הפסקות קצרות.<br>• לבדוק באילו שעות ובאילו תנאים קל לך יותר להתרכז.</p></article></div>';
-    state.reportText="מפת הקשב — סיכום אישי\n\n"+summaries.map(d=>d.name+": ממוצע תיאורי "+d.mean.toFixed(1)+"/3").join("\n")+"\n\n"+focusText+"\n"+memoryText+"\n\n"+strengthsText+"\n"+attentionText+"\n\nהבהרה: זהו כלי להתבוננות עצמית בלבד. הוא אינו אבחון רפואי, אינו תקן קליני ואינו מחליף הערכה מקצועית.";
+    const cards=summaries.map(d=>'<article class="report-card"><span class="report-pill">'+d.name+'</span><h3>תיעוד התשובות</h3><p>סומנו בתדירות ״לעיתים קרובות״: '+d.often+' מתוך '+d.total+' פריטים; ״לפעמים״: '+d.sometimes+'; ״לעיתים רחוקות או כמעט אף פעם״: '+d.rare+'. זהו סיכום של דיווח ההורה בלבד, ללא סף אבחוני או השוואה לנורמה.</p></article>').join("");
+    const age=$("childAge").value||"לא צוין";
+    const contexts=Array.from(document.querySelectorAll("input[name=context]:checked")).map(x=>x.value);
+    const contextText=contexts.length?contexts.join(", "):"לא צוינו";
+    const note=(label,value)=>value?'<p><strong>'+label+':</strong><br>'+escapeHtml(value).replace(/\n/g,"<br>")+'</p>':"";
+    const detail='<article class="report-card wide"><span class="report-pill">הקשר התצפית</span><h3>פרטי רקע כלליים</h3><p>טווח גיל: '+escapeHtml(age)+'. מסגרות שבהן נצפו התנהגויות: '+escapeHtml(contextText)+'.</p>'+note("דוגמה מהבית",state.notes.home)+note("דוגמה ממסגרת נוספת",state.notes.school)+note("מה עוזר לילד/ה",state.notes.support)+'<p><strong>משך:</strong> '+escapeHtml(state.notes.duration||"לא צוין")+' · <strong>השפעה:</strong> '+escapeHtml(state.notes.impact||"לא צוינה")+'</p></article>';
+    $("reportContent").innerHTML='<div class="report-grid">'+cards+detail+'<article class="report-card wide"><span class="report-pill">המשך מומלץ</span><h3>איך להשתמש בסיכום?</h3><p>אפשר להביא את הסיכום לשיחה עם רופא/ת ילדים או איש/אשת מקצוע מוסמך/ת בתחום. הערכה מקצועית עשויה לכלול מידע מההורים, מהמסגרת החינוכית ומהילד/ה, ולבחון גם גורמים אחרים שיכולים להשפיע על התפקוד. השאלון הזה אינו קובע אם יש ADHD.</p></article></div>';
+    state.reportText="מפת הקשב — דוח תצפית הורי\nטווח גיל: "+age+"\nמסגרות: "+contextText+"\nמשך: "+(state.notes.duration||"לא צוין")+"\nהשפעה: "+(state.notes.impact||"לא צוינה")+"\n\n"+summaries.map(d=>d.name+": לעיתים קרובות "+d.often+"/"+d.total+", לפעמים "+d.sometimes+", לעיתים רחוקות/כמעט אף פעם "+d.rare).join("\n")+"\n\nדוגמה מהבית: "+(state.notes.home||"לא נמסרה")+"\nדוגמה ממסגרת: "+(state.notes.school||"לא נמסרה")+"\nמה עוזר: "+(state.notes.support||"לא נמסר")+"\n\nהבהרה: שאלון תצפית בלבד, לא כלי אבחוני ולא תחליף להערכה מקצועית.";
   }
   $("printReport").addEventListener("click",()=>window.print());
   $("copyReport").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.reportText);toast("הסיכום הועתק.");}catch(e){toast("ההעתקה אינה זמינה בדפדפן זה. אפשר להשתמש בהדפסה ושמירה כ־PDF.");}});
-  function reset(){state.stage=0;state.answers={};state.focus=null;state.memory=null;state.reportText="";focusSelected=new Set();$("consentCheck").checked=false;$("consentContinue").disabled=true;show("welcome");}
+  function reset(){state.stage=0;state.answers={};state.focus=null;state.memory=null;state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";focusSelected=new Set();$("childAge").value="";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=false);$("consentCheck").checked=false;$("consentContinue").disabled=true;show("welcome");}
 })();
