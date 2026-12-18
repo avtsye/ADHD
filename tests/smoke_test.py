@@ -48,13 +48,18 @@ assert manifest["display"] == "standalone"
 assert (ROOT / manifest["icons"][0]["src"]).exists()
 
 app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-assert "function buildReport" in app_js\nassert "function renderChildResults" in app_js\nassert "adultPermission" in app_js and "childWilling" in app_js\nassert "לא מתוקפות קלינית" in html or "אינן מתוקפות קלינית" in app_js\nassert "לא כלי אבחוני" in html
+assert "function buildReport" in app_js
+assert "function renderChildResults" in app_js
+assert "adultPermission" in app_js and "childWilling" in app_js
+assert "לא מתוקפות קלינית" in html or "אינן מתוקפות קלינית" in app_js
+assert "לא כלי אבחוני" in html
 assert "function escapeHtml" in app_js
 assert "register(\"sw.js\")" in app_js
 assert "localStorage" not in app_js
 assert "fetch(" not in app_js
 assert (ROOT / "sw.js").exists()
-assert "CACHE_NAME" in (ROOT / "sw.js").read_text(encoding="utf-8")\nassert "childTest" in html and "פעילויות לילדים" in html
+assert "CACHE_NAME" in (ROOT / "sw.js").read_text(encoding="utf-8")
+assert "childTest" in html and "פעילויות לילדים" in html
 assert "הילד/ה" in html
 assert "download-cta" in html
 
