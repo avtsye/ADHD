@@ -55,7 +55,6 @@ jobs:
           }
           git tag -f windows-latest $env:GITHUB_SHA
           git push --force origin refs/tags/windows-latest
-          gh release delete-asset windows-latest Keshev.exe --yes *> $null
           gh release upload windows-latest publish/Keshev.exe --clobber
           if ($LASTEXITCODE -ne 0) { throw "Could not upload Keshev.exe to the release." }
 
