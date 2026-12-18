@@ -30,7 +30,7 @@ required_ids = {
     "welcome", "consent", "assessment", "report", "childTest", "beginBtn", "childBeginBtn",
     "consentCheck", "consentContinue", "stageContent", "stageNext",
     "stageBack", "reportContent", "printReport", "copyReport",
-    "childAge", "installApp"
+    "childAge", "installApp", "startChildFromReport"
 }
 missing = required_ids - parser.ids
 assert not missing, f"Missing required HTML ids: {sorted(missing)}"
