@@ -99,4 +99,31 @@
   $("printReport").addEventListener("click",()=>window.print());
   $("copyReport").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(state.reportText);toast("הסיכום הועתק.");}catch(e){toast("ההעתקה אינה זמינה בדפדפן זה. אפשר להשתמש בהדפסה ושמירה כ־PDF.");}});
   function reset(){state.stage=0;state.answers={};state.focus=null;state.memory=null;state.notes={home:"",school:"",duration:"",impact:"",support:""};state.reportText="";focusSelected=new Set();$("childAge").value="";document.querySelectorAll("input[name=context]").forEach(x=>x.checked=false);$("consentCheck").checked=false;$("consentContinue").disabled=true;show("welcome");}
+
+  let installPrompt = null;
+  const installButton = $("installApp");
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.classList.remove("hidden");
+  });
+  installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+      toast("אפשר להתקין דרך תפריט הדפדפן: הוספה למסך הבית.");
+      return;
+    }
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt = null;
+    installButton.classList.add("hidden");
+  });
+  window.addEventListener("appinstalled", () => {
+    installButton.classList.add("hidden");
+    toast("האפליקציה הותקנה במכשיר.");
+  });
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
 })();
