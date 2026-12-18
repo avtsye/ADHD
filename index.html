@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-title" content="מפת הקשב">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <meta name="description" content="שאלון תצפית להורים על דפוסי קשב והתארגנות. אינו כלי אבחוני או רפואי.">
-  <title>מפת הקשב — בדיקה עצמית</title>
+  <meta name="description" content="כלי תיעוד הורי ומשימות מובנות לתצפית על ביצוע והתנהגות. אינו כלי אבחוני או רפואי.">
+  <title>מפת הקשב — תצפית ומשימות מובנות</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,7 +35,7 @@
         <p class="lead">כלי להורים ולמבוגרים מלווים לתיעוד דפוסי קשב, התארגנות והתמדה בבית ובמסגרות נוספות — כהכנה לשיחה מקצועית.</p>
         <div class="welcome-actions">
           <button class="button button-primary" id="beginBtn" type="button">שאלון להורים <span aria-hidden="true">←</span></button>
-          <button class="button button-secondary" id="childBeginBtn" type="button">פעילויות לילד/ה</button>
+          <button class="button button-secondary" id="childBeginBtn" type="button">משימות מובנות לילד/ה</button>
           <span class="time-estimate">כ־10–15 דקות</span>
           <a class="button button-secondary download-cta" href="https://github.com/avtsye/ADHD/archive/refs/heads/main.zip">הורדת קובצי המערכת</a>
         </div>
@@ -82,9 +82,9 @@
     <section id="childTest" class="screen hidden">
       <div class="child-test-shell">
         <div class="child-test-heading">
-          <span class="eyebrow">פעילויות לילדים</span>
+          <span class="eyebrow">משימות מובנות לילדים</span>
           <h1 id="childTitle">מתחילים רק אם מתאים לך</h1>
-          <p id="childIntro">אלה פעילויות קצרות של התבוננות, זכירה ובחירת צורות. אין ציון, אין תחרות, ואפשר לעצור בכל רגע.</p>
+          <p id="childIntro">מפגש מובנה הכולל משימות קשב, תגובה, החלפת כלל וזכירת רצף. אפשר לעצור בכל רגע.</p>
         </div>
         <div id="childContent" class="child-content">
           <div class="task-card">
@@ -136,7 +136,7 @@
       <div class="report-actions">
         <button class="button button-primary" id="printReport" type="button">הדפסת הסיכום / שמירה כ־PDF</button>
         <button class="button button-secondary" id="copyReport" type="button">העתקת הסיכום</button>
-        <button class="button button-secondary" id="startChildFromReport" type="button">הוספת פעילויות הילד/ה לדוח</button>
+        <button class="button button-secondary" id="startChildFromReport" type="button">הוספת משימות הילד/ה לדוח</button>
         <button class="button button-quiet" id="restartReport" type="button">מחיקת התשובות והתחלה מחדש</button>
       </div>
       <p class="final-disclaimer">אם קשיי קשב או התארגנות מפריעים באופן משמעותי ללימודים, לעבודה או לחיי היום־יום, כדאי לשוחח עם מבוגר אחראי ולפנות לאיש מקצוע מוסמך לקבלת הערכה מתאימה.</p>
