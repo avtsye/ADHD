@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">\n  <meta name="mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-capable" content="yes">\n  <meta name="apple-mobile-web-app-title" content="מפת הקשב">\n  <link rel="manifest" href="manifest.webmanifest">\n  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <meta name="description" content="כלי להתבוננות עצמית בדפוסי קשב, ריכוז והתארגנות. אינו כלי אבחוני או רפואי.">
+  <meta name="description" content="שאלון תצפית להורים על דפוסי קשב והתארגנות. אינו כלי אבחוני או רפואי.">
   <title>מפת הקשב — בדיקה עצמית</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -12,7 +12,7 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="מפת הקשב — דף הבית">
       <span class="brand-mark" aria-hidden="true">מ</span>
-      <span><strong>מפת הקשב</strong><small>התבוננות עצמית, צעד אחר צעד</small></span>
+      <span><strong>מפת הקשב</strong><small>תצפית הורית, צעד אחר צעד</small></span>
     </a>
     <div class="top-actions">
       <span class="privacy-note"><span class="privacy-dot"></span> המידע נשאר במכשיר שלך</span>
@@ -24,8 +24,8 @@
     <section id="welcome" class="screen welcome-screen">
       <div class="welcome-copy">
         <span class="eyebrow">כלי להתבוננות אישית</span>
-        <h1>להכיר טוב יותר<br><span>את דפוסי הקשב שלך.</span></h1>
-        <p class="lead">תהליך קצר ומובנה שיעזור לך לשים לב למה שמקל עליך להתרכז, מה מקשה עליך, ואילו דרכי פעולה עשויות להתאים לך.</p>
+        <h1>להבין טוב יותר<br><span>את דפוסי הקשב של הילד/ה.</span></h1>
+        <p class="lead">כלי להורים ולמבוגרים מלווים לתיעוד דפוסי קשב, התארגנות והתמדה בבית ובמסגרות נוספות — כהכנה לשיחה מקצועית.</p>
         <div class="welcome-actions">
           <button class="button button-primary" id="beginBtn" type="button">מתחילים <span aria-hidden="true">←</span></button>
           <span class="time-estimate">כ־10–15 דקות</span>
@@ -53,14 +53,15 @@
       <div class="narrow-card">
         <span class="eyebrow">לפני שמתחילים</span>
         <h2>חשוב לדעת מה הבדיקה עושה — ומה לא.</h2>
-        <p>זהו כלי להתבוננות עצמית ולשיחה על הרגלי קשב, ריכוז והתארגנות. הוא אינו בדיקה רפואית, אינו מאבחן ADHD או מצב אחר, ואינו מחליף הערכה של איש מקצוע מוסמך.</p>
+        <p>זהו שאלון תצפית להורה או למבוגר שמכיר את הילד/ה, לצורך תיעוד התנהגויות והכנה לשיחה מקצועית. הוא אינו בדיקה רפואית, אינו מאבחן ADHD או מצב אחר, ואינו מחליף הערכה של איש מקצוע מוסמך.</p>
         <div class="notice-list">
-          <div><span class="notice-check">01</span><p><strong>התשובות שלך נשארות אצלך.</strong><br>העיבוד נעשה בדפדפן במכשיר הנוכחי. אין שליחה לשרת ואין צורך בחשבון.</p></div>
+          <div><span class="notice-check">01</span><p><strong>המידע נשאר אצלך.</strong><br>העיבוד נעשה בדפדפן במכשיר הנוכחי. אין שליחה לשרת ואין צורך בחשבון. אין להזין שם מלא או פרטים מזהים של הילד/ה.</p></div>
           <div><span class="notice-check">02</span><p><strong>אין כאן ציון אבחוני.</strong><br>המשימות והשאלון אינם תקן קליני. התוצאות הן תיאוריות בלבד ותלויות גם בעייפות, בסביבה ובנסיבות.</p></div>
           <div><span class="notice-check">03</span><p><strong>המטרה גלויה.</strong><br>השאלות עשויות לבחון היבטים שונים בלי לציין בכל פעם מהו ההיבט הנבדק, אך לא נסתיר ממך את מטרת התהליך.</p></div>
-          <div><span class="notice-check">04</span><p><strong>אתה קובע את הקצב.</strong><br>אפשר לדלג על שאלה, לעצור או למחוק את התשובות בכל עת.</p></div>
+          <div><span class="notice-check">04</span><p><strong>אתה קובע את הקצב.</strong><br>אפשר לעצור או למחוק את התשובות בכל עת. מומלץ לענות לפי התנהגות שנצפתה לאורך זמן, ולא לפי אירוע בודד.</p></div>
         </div>
-        <label class="consent-check"><input id="consentCheck" type="checkbox"><span>קראתי והבנתי. אני מסכים/ה להשתמש בכלי להתבוננות עצמית, ולא כאבחון רפואי.</span></label>
+        <div class="child-context"><label for="childAge">טווח הגיל של הילד/ה (ללא תאריך לידה)</label><select id="childAge"><option value="">לא צוין</option><option>4–6</option><option>7–9</option><option>10–12</option><option>13–17</option></select><span class="context-label">באילו מסגרות נצפו ההתנהגויות? (אפשר לבחור יותר מאחת)</span><div class="context-options"><label><input type="checkbox" name="context" value="בבית"> בבית</label><label><input type="checkbox" name="context" value="במסגרת לימודית"> במסגרת לימודית</label><label><input type="checkbox" name="context" value="בחוגים או בפעילות חברתית"> בחוגים או בפעילות חברתית</label></div></div>
+        <label class="consent-check"><input id="consentCheck" type="checkbox"><span>קראתי והבנתי. אני ממלא/ת את הכלי לצורך תיעוד תצפיות בלבד, ולא כאבחון רפואי.</span></label>
         <div class="button-row">
           <button class="button button-primary" id="consentContinue" type="button" disabled>המשך לשאלון</button>
           <button class="button button-quiet" id="backWelcome" type="button">חזרה</button>
@@ -84,7 +85,7 @@
           <p class="side-tip">אין צורך למהר. כדאי לענות לפי מה שקורה בדרך כלל, ולא לפי יום חריג במיוחד.</p>
         </aside>
         <div class="assessment-main">
-          <div class="stage-heading"><span class="eyebrow" id="stageEyebrow">שלב ראשון</span><h1 id="stageTitle">שאלון אישי</h1><p id="stageDescription">בחר את התשובה שמתארת בצורה הטובה ביותר את החוויה שלך בתקופה האחרונה.</p></div>
+          <div class="stage-heading"><span class="eyebrow" id="stageEyebrow">שלב ראשון</span><h1 id="stageTitle">שאלון אישי</h1><p id="stageDescription">בחר/י את התשובה שמתארת בצורה הטובה ביותר את מה שראית אצל הילד/ה בתקופה האחרונה.</p></div>
           <div id="stageContent"></div>
           <div class="stage-controls"><button class="button button-primary" id="stageNext" type="button">המשך</button><button class="button button-quiet" id="stageBack" type="button">חזרה</button></div>
         </div>
@@ -107,7 +108,7 @@
     </section>
   </main>
 
-  <footer class="footer"><span>מפת הקשב</span><span>כלי להתבוננות עצמית · לא כלי אבחוני</span></footer>
+  <footer class="footer"><span>מפת הקשב</span><span>שאלון תצפית להורים · לא כלי אבחוני</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
 </body>
