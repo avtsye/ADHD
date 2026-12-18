@@ -7,7 +7,7 @@
 המערכת נבנית בשתי גרסאות EXE נפרדות, ושתיהן כוללות את קובצי האתר בתוך קובץ ההפעלה:
 
 1. **Keshev.exe — גרסה מלאה (Self-contained):** כוללת את סביבת ‎.NET 8‎ הנדרשת, ולכן אינה דורשת התקנת ‎.NET Desktop Runtime‎ בנפרד.
-2. **Keshev.exe — גרסה קלה (Framework-dependent):** אינה כוללת את סביבת ‎.NET‎. היא מיועדת למחשב שבו מותקן ‎.NET 8 Desktop Runtime‎ ל־Windows x64. התקנת ‎.NET Runtime‎ רגילה שאינה Desktop Runtime אינה מספיקה ליישום WinForms.
+2. **Keshev-FrameworkDependent.exe — גרסה קלה (Framework-dependent):** אינה כוללת את סביבת ‎.NET‎. היא מיועדת למחשב שבו מותקן ‎.NET 8 Desktop Runtime‎ ל־Windows x64. התקנת ‎.NET Runtime‎ רגילה שאינה Desktop Runtime אינה מספיקה ליישום WinForms.
 
 בשתי הגרסאות נדרש גם Microsoft Edge WebView2 Runtime. בדרך כלל הוא כבר מותקן ב־Windows 11.
 
