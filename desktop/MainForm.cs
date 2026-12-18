@@ -15,6 +15,7 @@ public sealed class MainForm : Form
         ["styles.css"] = ("KeshevDesktop.Web.styles.css", "text/css; charset=utf-8"),
         ["app.js"] = ("KeshevDesktop.Web.app.js", "text/javascript; charset=utf-8"),
         ["adult.js"] = ("KeshevDesktop.Web.adult.js", "text/javascript; charset=utf-8"),
+        ["vault.js"] = ("KeshevDesktop.Web.vault.js", "text/javascript; charset=utf-8"),
         ["manifest.webmanifest"] = ("KeshevDesktop.Web.manifest.webmanifest", "application/manifest+json"),
         ["sw.js"] = ("KeshevDesktop.Web.sw.js", "text/javascript; charset=utf-8"),
         ["icon.svg"] = ("KeshevDesktop.Web.icon.svg", "image/svg+xml")
