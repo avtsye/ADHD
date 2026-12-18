@@ -30,8 +30,7 @@ try:
         for i in range(16):
             page.locator(f'.answer[data-q="{i}"][data-v="2"]').click()
         page.get_by_role("button", name="המשך", exact=True).click()
-        page.locator("#homeExample").fill("דוגמה לבדיקת שמירה
-שורה שנייה")
+        page.locator("#homeExample").fill("דוגמה לבדיקת שמירה\nשורה שנייה")
         page.get_by_role("button", name="המשך", exact=True).click()
         page.locator("#durationSelect").select_option(label="יותר מחצי שנה")
         page.locator("#impactSelect").select_option(label="מפריעה לעיתים")
