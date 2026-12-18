@@ -87,6 +87,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Keshev-Windows-x64-Both-Versions
-          path: |\n            publish-self-contained/Keshev.exe\n            publish-framework-dependent/Keshev.exe
+          path: |
+            publish-self-contained/Keshev.exe
+            publish-framework-dependent/Keshev-FrameworkDependent.exe
           if-no-files-found: error
           retention-days: 30
