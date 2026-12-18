@@ -149,8 +149,9 @@
       const choices=$("sequenceChoices");let picked=[];
       choices.innerHTML=symbols.map(s=>'<button type="button" class="sequence-choice" data-symbol="'+s+'">'+s+'</button>').join("");
       choices.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
-        picked.push(b.dataset.symbol);b.disabled=true;
+        picked.push(b.dataset.symbol);
         if(picked.length===child.sequence.length){
+          choices.querySelectorAll("button").forEach(x=>x.disabled=true);
           child.seqAttempt++;
           if(picked.every((s,i)=>s===child.sequence[i]))child.seqGood++;
           child.seqRound++;
