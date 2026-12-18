@@ -42,11 +42,26 @@ try:
         page.locator("#vaultProfileName").fill("תיק בדיקה")
         page.get_by_role("button", name="יצירת תיק").click()
         assert "מפגש תצפית" in page.locator("#vaultSessions").inner_text()
+        stored = page.evaluate("localStorage.getItem('keshev-vault-v1')")
+        assert "תיק בדיקה" not in stored and "מפגש תצפית" not in stored
+        page.get_by_role("button", name="נעילה").click()
+        page.locator("#vaultPassword").fill("test-password-123")
+        page.get_by_role("button", name="פתיחה").click()
+        assert "מפגש תצפית" in page.locator("#vaultSessions").inner_text()
         async_download = page.expect_download()
         with async_download as download_info:
             page.get_by_role("button", name="ייצוא גיבוי מוצפן").click()
         download = download_info.value
         assert download.suggested_filename.endswith(".json")
+        page.goto(base + "/index.html")
+        page.get_by_role("button", name="משימות מובנות לילד/ה").click()
+        assert page.locator("#childStart").is_disabled()
+        page.locator("#adultPermission").check()
+        assert page.locator("#childStart").is_disabled()
+        page.locator("#childWilling").check()
+        assert page.locator("#childStart").is_enabled()
+        page.get_by_role("button", name="התחלת המפגש").click()
+        assert "משימה 1 מתוך 4" in page.locator("#childTitle").inner_text()
         assert not external, f"Unexpected external requests: {external}"
         browser.close()
 finally:
