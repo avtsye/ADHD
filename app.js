@@ -139,13 +139,13 @@ if(t.n===1)renderTaskIntro(2);else renderTaskIntro(3);
 }
 function runSwitchTask(practice=false){
 cancelTimers();child.phase=3;child.index=0;const total=practice?4:16;
-const shapes=["●","■","▲"];const trials=Array.from({length:total},(_,i)=>{const rule=Math.floor(i/4)%2===0?"צורה עגולה":"צורה בעלת פינות";const options=shapes.slice();const target=rule==="צורה עגולה"?"●":"■";const shown=options[(Math.random()*options.length)|0];return {rule,shown,target,options,correct:shown===target};});
+const shapes=["●","■","▲"];const trials=Array.from({length:total},(_,i)=>{const rule=Math.floor(i/4)%2===0?"בחרו עיגול":"בחרו ריבוע";const options=shapes.slice();const target=rule==="בחרו עיגול"?"●":"■";const shown=options[(Math.random()*options.length)|0];return {rule,shown,target,options,correct:shown===target};});
 child.trial={practice,trials,index:0,correct:0};showSwitchTrial();
 }
 function showSwitchTrial(){
 const t=child.trial;if(t.index>=t.trials.length){if(t.practice){childHeader("תרגול הסתיים","כעת מתחילה המשימה. קראו את הכלל מחדש בכל מקטע.");$("childContent").innerHTML='<div class="task-card"><p>האם הכלל ברור?</p><button class="button button-primary" id="beginMeasured">התחלת המשימה</button><button class="button button-secondary" id="repeatInstruction">חזרה על ההוראה</button><button class="button button-quiet" id="stopChild">עצירה</button></div>';$("beginMeasured").addEventListener("click",()=>runSwitchTask(false));$("repeatInstruction").addEventListener("click",()=>renderTaskIntro(3));$("stopChild").addEventListener("click",stopChild);}else{child.results.switching={correct:child.trial.correct,total:child.trial.trials.length};renderTaskIntro(4);}return;}
 const x=t.trials[t.index];childHeader("משימה 3 מתוך 4 — החלפת כלל","קראו את הכלל שמופיע בראש המסך ובחרו את הסימן המתאים.");
-$("childContent").innerHTML='<div class="task-card structured-task"><div class="task-meta"><span>פריט '+(t.index+1)+' מתוך '+t.trials.length+'</span><span>החלפת כלל</span></div><h2 class="rule-banner">בחר/י: '+x.rule+'</h2><div class="single-stimulus">'+x.shown+'</div><div class="rule-options">'+x.options.map(s=>'<button class="rule-option" data-choice="'+s+'">'+s+'</button>').join("")+'</div><button class="button button-quiet" id="stopChild">עצירה</button></div>';
+$("childContent").innerHTML='<div class="task-card structured-task"><div class="task-meta"><span>פריט '+(t.index+1)+' מתוך '+t.trials.length+'</span><span>החלפת כלל</span></div><h2 class="rule-banner">הכלל: '+x.rule+'</h2><div class="rule-options">'+x.options.map(s=>'<button class="rule-option" data-choice="'+s+'">'+s+'</button>').join("")+'</div><button class="button button-quiet" id="stopChild">עצירה</button></div>';
 $("childContent").querySelectorAll("[data-choice]").forEach(b=>b.addEventListener("click",()=>{if(!t.practice&&b.dataset.choice===x.target)t.correct++;t.index++;taskTimer=setTimeout(showSwitchTrial,300);}));
 $("stopChild").addEventListener("click",stopChild);
 }
