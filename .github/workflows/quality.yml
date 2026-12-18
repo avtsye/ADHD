@@ -25,6 +25,8 @@ jobs:
           node --check app.js
           node --check adult.js
           node --check vault.js
+      - name: Compile Python test files
+        run: python -m py_compile tests/smoke_test.py tests/browser_test.py
       - name: Run static smoke checks
         run: python tests/smoke_test.py
       - name: Install browser test dependencies
