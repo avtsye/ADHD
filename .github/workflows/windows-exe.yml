@@ -52,6 +52,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
+          $latest = (git ls-remote origin refs/heads/main).Split()[0]
+          if ($latest -ne $env:GITHUB_SHA) {
+            Write-Host "Skipping release upload from an outdated build."
+            exit 0
+          }
           gh release view windows-latest --json tagName *> $null
           if ($LASTEXITCODE -ne 0) {
             gh release create windows-latest --title "מפת הקשב — Windows EXE" --notes "הגרסה העדכנית של יישום Windows. קובצי האתר מוטמעים בתוך קובץ ההפעלה."
