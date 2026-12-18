@@ -50,6 +50,13 @@ assert (ROOT / manifest["icons"][0]["src"]).exists()
 app_js = (ROOT / "app.js").read_text(encoding="utf-8")
 assert "function buildReport" in app_js
 assert "function renderChildResults" in app_js
+assert "function runSignalTask" in app_js
+assert "function runSwitchTask" in app_js
+assert "function runMemoryTask" in app_js
+assert "function renderObserverForm" in app_js
+assert "omissions" in app_js and "commissions" in app_js
+assert "אינן מתוקפות קלינית" in app_js
+assert "משימה 1 מתוך 4" in app_js
 assert "adultPermission" in app_js and "childWilling" in app_js
 assert "לא מתוקפות קלינית" in html or "אינן מתוקפות קלינית" in app_js
 assert "לא כלי אבחוני" in html
@@ -59,7 +66,7 @@ assert "localStorage" not in app_js
 assert "fetch(" not in app_js
 assert (ROOT / "sw.js").exists()
 assert "CACHE_NAME" in (ROOT / "sw.js").read_text(encoding="utf-8")
-assert "childTest" in html and "פעילויות לילדים" in html
+assert "childTest" in html and "משימות מובנות לילדים" in html
 assert "הילד/ה" in html
 assert "download-cta" in html
 
