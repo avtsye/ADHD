@@ -21,7 +21,7 @@
     </a>
     <div class="top-actions">
       <span class="privacy-note"><span class="privacy-dot"></span> המידע נשאר במכשיר שלך</span>
-      <a class="text-button download-link" href="https://github.com/avtsye/ADHD/archive/refs/heads/main.zip" download>הורדת קובץ ZIP</a>
+      
       <button class="button button-secondary install-button hidden" id="installApp" type="button">התקנת האפליקציה</button>
       <button class="text-button" id="restartTop" type="button">התחלה מחדש</button>
     </div>
@@ -30,14 +30,14 @@
   <main id="app" class="shell">
     <section id="welcome" class="screen welcome-screen">
       <div class="welcome-copy">
-        <span class="eyebrow">כלי להתבוננות אישית</span>
-        <h1>להבין טוב יותר<br><span>את דפוסי הקשב של הילד/ה.</span></h1>
-        <p class="lead">כלי להורים ולמבוגרים מלווים לתיעוד דפוסי קשב, התארגנות והתמדה בבית ובמסגרות נוספות — כהכנה לשיחה מקצועית.</p>
+        <span class="eyebrow">כלי לתיעוד דפוסי קשב</span>
+        <h1>להבין טוב יותר<br><span>דפוסי קשב ותפקוד.</span></h1>
+        <p class="lead">מסלולים נפרדים למבוגרים ולהורים, לצד משימות מובנות לילדים — לתיעוד שיטתי לקראת שיחה עם איש מקצוע.</p>
         <div class="welcome-actions">
-          <button class="button button-primary" id="beginBtn" type="button">שאלון להורים <span aria-hidden="true">←</span></button>
+          <button class="button button-primary" id="adultBeginBtn" type="button">מסלול מבוגרים</button>
+          <button class="button button-secondary" id="beginBtn" type="button">שאלון להורים <span aria-hidden="true">←</span></button>
           <button class="button button-secondary" id="childBeginBtn" type="button">משימות מובנות לילד/ה</button>
           <span class="time-estimate">כ־10–15 דקות</span>
-          <a class="button button-secondary download-cta" href="https://github.com/avtsye/ADHD/archive/refs/heads/main.zip">הורדת קובצי המערכת</a>
         </div>
         <p class="install-help">אפשר להתקין במכשיר דרך תפריט הדפדפן. ב־iPhone/iPad: שיתוף ← הוספה למסך הבית.</p>
         <div class="trust-row">
@@ -79,7 +79,9 @@
       </div>
     </section>
 
-    <section id="childTest" class="screen hidden">
+    <section id="adultAssessment" class="screen hidden"><div class="child-test-shell"><div class="child-test-heading"><span class="eyebrow">מסלול מבוגרים</span><h1>תיעוד דפוסי קשב ותפקוד בבגרות</h1><p>שאלון אישי המתייחס לחיי היום־יום, לעבודה, ללימודים ולניהול משימות. אינו כלי אבחוני.</p></div><div id="adultContent" class="child-content"></div></div></section>
+
+  <section id="childTest" class="screen hidden">
       <div class="child-test-shell">
         <div class="child-test-heading">
           <span class="eyebrow">משימות מובנות לילדים</span>
@@ -143,8 +145,9 @@
     </section>
   </main>
 
-  <footer class="footer"><span>מפת הקשב</span><span>כלי תיעוד ופעילויות התנסות · לא כלי אבחוני</span></footer>
+  <footer class="footer"><span>מפת הקשב</span><span>כלי תיעוד ומשימות מובנות · לא כלי אבחוני</span></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>
+  <script src="adult.js"></script>
 </body>
 </html>
